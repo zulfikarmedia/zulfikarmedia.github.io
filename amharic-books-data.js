@@ -184,5 +184,164 @@ window.ZM_AMHARIC_BOOKS = [
     "sourceName": "IslamHouse",
     "fileSize": "3.51 MB",
     "pages": 52
+  },
+  {
+    "title": "የነቢዩ (ሰ.ዐ.ወ) አሰጋገድ ስርዓት",
+    "author": "አብዱል ዐዚዝ ቢን ዐብደላህ ቢን ባዝ",
+    "category": "ፊቅህ",
+    "description": "የነቢዩን ﷺ የሰላት አሰጋገድ የሚያብራራ 28 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-the-description-of-the-prophets-prayer.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2846714",
+    "sourceName": "IslamHouse",
+    "fileSize": "6.95 MB",
+    "pages": 28
+  },
+  {
+    "title": "ትክክለኛ ዐቂዳ እና ተቃራኒው",
+    "author": "አብዱል ዐዚዝ ቢን ዐብደላህ ቢን ባዝ",
+    "category": "አቂዳና ተውሒድ",
+    "description": "ስለ ትክክለኛ ዐቂዳና ተቃራኒዎቿ የሚያብራራ 48 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am_alaqeedah_assohihah.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2846310",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.65 MB",
+    "pages": 48
+  },
+  {
+    "title": "ሃይማኖትህን ተማር",
+    "author": "ዐሊ አዝ-ዘህራኒ",
+    "category": "አቂዳና ተውሒድ",
+    "description": "መሠረታዊ የእስልምና እውቀትን የሚያቀርብ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-ta3araf-3ala-dinak.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2844858",
+    "sourceName": "IslamHouse",
+    "fileSize": "22.83 MB"
+  },
+  {
+    "title": "የዙል ሒጃ አስሩ ቀናት ትሩፋት",
+    "author": "የመስጂደል ሐራምና መስጂደ ነበዊ ሳይንሳዊ ኮሚቴ",
+    "category": "አምልኮና ወቅታዊ ትምህርቶች",
+    "description": "የዙል ሒጃ አስሩ ቀናት ትሩፋትን የሚያብራራ 15 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am-fadl_asyr_zulhijjah.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2842626",
+    "sourceName": "IslamHouse",
+    "fileSize": "897.55 KB",
+    "pages": 15
+  },
+  {
+    "title": "ዘካና ፆምን የሚመለከቱ አጠር ያሉ መልዕክቶች",
+    "author": "አብዱል ዐዚዝ ቢን ዐብደላህ ቢን ባዝ",
+    "category": "ፊቅህ",
+    "description": "የዘካና የጾም ህግጋትን የሚመለከቱ 34 ገጽ መልዕክቶች።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am-risalatan_mujizatan-1.1.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2842645",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.19 MB",
+    "pages": 34
+  },
+  {
+    "title": "አሳሳቢ ትምህርቶች ለብዙሀኑ ሕዝብ",
+    "author": "አብዱል ዐዚዝ ቢን ዐብደላህ ቢን ባዝ",
+    "category": "ዳዕዋና አኽላቅ",
+    "description": "ለሰፊው ሕዝብ ጠቃሚ የሆኑ 42 ገጽ ትምህርቶች።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am-addurus_almuhimmah-2.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2842451",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.2 MB",
+    "pages": 42
+  },
+  {
+    "title": "ለደስተኛ ሕይወት ጠቃሚ ዘዴዎች",
+    "author": "ዐብዱርረሕማን ቢን ናስር አስ-ሰዕዲ",
+    "category": "ተርቢያና አኽላቅ",
+    "description": "ለደስተኛ ሕይወት የሚረዱ 31 ገጽ ምክሮች።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am-alwasail_almufidah.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2842566",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.22 MB",
+    "pages": 31
+  },
+  {
+    "title": "የዑምራ አደራረግ ስርዓት",
+    "author": "አብዱል ዐዚዝ ቢን ዐብደላህ ቢን ባዝ",
+    "category": "ሐጅና ዑምራ",
+    "description": "የዑምራን ሥነ ሥርዓት የሚያብራራ 15 ገጽ መመሪያ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am-sifat_umrah-2.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2842569",
+    "sourceName": "IslamHouse",
+    "fileSize": "942.41 KB",
+    "pages": 15
+  },
+  {
+    "title": "እስልምና የአላህ መልክተኞች ሃይማኖት ነው",
+    "author": "የመስጂደል ሐራምና መስጂደ ነበዊ ሳይንሳዊ ኮሚቴ",
+    "category": "አቂዳና ተውሒድ",
+    "description": "የእስልምናን መልዕክትና የነቢያትን ሃይማኖት የሚያብራራ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am_islamdinrusulullah.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2842623",
+    "sourceName": "IslamHouse",
+    "fileSize": "11.89 MB"
+  },
+  {
+    "title": "የጉዞ ስነ ሥርዓትና ህግጋቶቹ",
+    "author": "የኢስላማዊ ይዘት በቋንቋዎች ሳይንሳዊ ቡድን",
+    "category": "ፊቅህ",
+    "description": "የጉዞ ስነ ሥርዓትና ህግጋቶችን የሚያብራራ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-adab-alsafar-wa-ahkamuh-d-new3.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2840500",
+    "sourceName": "IslamHouse",
+    "fileSize": "13.3 MB"
+  },
+  {
+    "title": "የነቢዩን መስጂድ የመዘየር ስነ ሥርዓትና ህግጋት",
+    "author": "Rowad Translation Center",
+    "category": "ሐጅና ዑምራ",
+    "description": "የመስጂደ ነበዊ ጉብኝትን የሚመለከት መመሪያ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-adab-ziarat-almasjid-alnabawii.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2840474",
+    "sourceName": "IslamHouse",
+    "fileSize": "15.21 MB"
+  },
+  {
+    "title": "የሐጅ አፈፃፀም አጭር ማብራሪያ",
+    "author": "የኢስላማዊ ይዘት በቋንቋዎች ሳይንሳዊ ቡድን",
+    "category": "ሐጅና ዑምራ",
+    "description": "የሐጅን አፈፃፀም የሚያብራራ መመሪያ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-a-concise-guide-to-performing-hajj.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2840460",
+    "sourceName": "IslamHouse",
+    "fileSize": "17.33 MB"
+  },
+  {
+    "title": "ኢስላም የተፈጥሮ፣ የአመክንዮና የደስታ ሃይማኖት",
+    "author": "የኢስላማዊ ይዘት በቋንቋዎች ሳይንሳዊ ቡድን",
+    "category": "አቂዳና ተውሒድ",
+    "description": "ስለ እስልምና ፊጥራ፣ አመክንዮና ደስታ የሚያብራራ 14 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/arc_am-23523-al-islam-dien-al-fitrahh-am983u38rt2.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2838787",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.25 MB",
+    "pages": 14
+  },
+  {
+    "title": "ዘምዘም መጽሔት",
+    "author": "Islamic Call and Guidance Centre in South Makkah",
+    "category": "መጽሔቶች",
+    "description": "ዘምዘም መጽሔት። ትልቅ ፋይል 22.31 MB ነው።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-isdar-zamzam-pppp.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2838036",
+    "sourceName": "IslamHouse",
+    "fileSize": "22.31 MB"
+  },
+  {
+    "title": "ሙሉ በሆነዉ ሸሪዓ ዉስጥ ፈጠራን ማስገባት እና የፈጠራዉ አደጋ",
+    "author": "ሙሐመድ ቢን ሳልህ አል ዑሰይሚን",
+    "category": "አቂዳና ተውሒድ",
+    "description": "ስለ ቢድዓ እና በሸሪዓ ውስጥ ፈጠራ ማስገባት የሚያብራራ 32 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-2837240-albida3-fi-kamal-ashar3-pp.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2837240",
+    "sourceName": "IslamHouse",
+    "fileSize": null,
+    "pages": 32
   }
 ];
