@@ -343,5 +343,82 @@ window.ZM_AMHARIC_BOOKS = [
     "sourceName": "IslamHouse",
     "fileSize": null,
     "pages": 32
+  },
+  {
+    "title": "ማስረጃዎችን ማቅረብ ስለ ከአላህ ውጭ እርዳታ የሚጠይቅ ሰው ላይ ያለው የፍርድ ጉዳይ",
+    "author": "ሸይኽ ዐብዱልዐዚዝ ቢን ዐብደላህ ቢን ባዝ",
+    "category": "አቂዳና ተውሒድ",
+    "description": "ከአላህ ውጭ እርዳታ መጠየቅን የሚመለከት 74 ገጽ መልዕክት።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am_iqamatulbarahin.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2846311",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.8 MB",
+    "pages": 74
+  },
+  {
+    "title": "የፆም ህግጋት",
+    "author": "የመስጂደል ሐራምና መስጂደ ነበዊ ሳይንሳዊ ኮሚቴ",
+    "category": "ፊቅህ",
+    "description": "ስለ ረመዳን ጾም ህግጋት የሚያብራራ 23 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am-min_ahkam_siyam.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2844418",
+    "sourceName": "IslamHouse",
+    "fileSize": "788.69 KB",
+    "pages": 23
+  },
+  {
+    "title": "ጥሪ ወደ ሶላት",
+    "author": "ኻሊድ አቡ ሳሊህ • ትርጉም፦ ጀማል ሙሐመድ አህመድ (አቡራፊዕ)",
+    "category": "ሰላት",
+    "description": "ስለ ሶላት ደረጃ፣ ጥቅምና ተግባራዊ አፈጻጸም የሚያብራራ 51 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am_7ay_3la_elsalah.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2815279",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.2 MB",
+    "pages": 51
+  },
+  {
+    "title": "የሴቶች መብት በእስላም እና በክርስትና",
+    "author": "ኻሊድ ካሳህን • አርትዖት፦ መሐመድ ሀሳን ማሜ",
+    "category": "የሴቶች ትምህርት",
+    "description": "የሴቶችን መብት በእስልምናና በክርስትና የሚያነጻጽር 12 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am_Womens_rights_in_Islam_and_Christianity.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2824925",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.7 MB",
+    "pages": 12
+  },
+  {
+    "title": "የጾም ህግጋት",
+    "author": "ሸይኽ ሳሊህ ቢን ፈውዛን አል-ፈውዛን • አርትዖት፦ ጀማል ሙሐመድ አህመድ",
+    "category": "ፊቅህ",
+    "description": "የረመዳን ጾም ህግጋትን የሚያብራራ 36 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am_TSOOM.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/734965",
+    "sourceName": "IslamHouse",
+    "fileSize": "410.2 KB",
+    "pages": 36
+  },
+  {
+    "title": "ስለ አምልኮ በአጭሩ",
+    "author": "ኻሊድ ቢን ዓሊ አል-ሙሸይቂሕ",
+    "category": "ፊቅህ",
+    "description": "ከአምልኮ ጋር የተያያዙ ጉዳዮችን በአጭሩ የሚያብራራ 331 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-almkhtsr-fee-al3badat.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2840356",
+    "sourceName": "IslamHouse",
+    "fileSize": "2.4 MB",
+    "pages": 331
+  },
+  {
+    "title": "ይህ እስልምና ነው",
+    "author": "ዶክተር ሀይሰም ሰርሃን",
+    "category": "አቂዳና ተውሒድ",
+    "description": "ስለ እስልምና መሠረታዊ እምነትና መርሆዎች የሚያብራራ 106 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-that-is-islam.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2831409",
+    "sourceName": "IslamHouse",
+    "fileSize": "7.98 MB",
+    "pages": 106
   }
 ];
