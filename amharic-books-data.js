@@ -420,5 +420,81 @@ window.ZM_AMHARIC_BOOKS = [
     "sourceName": "IslamHouse",
     "fileSize": "7.98 MB",
     "pages": 106
+  },
+  {
+    "title": "በቀላል መልኩ የተዘጋጀ የተውሒድ መጽሐፍ",
+    "author": "ዐብደላህ ቢን አሕመድ አል-ሑወይል • ትርጉም፦ ዐብዱረሒም ሙሳ ሐሰን",
+    "category": "አቂዳና ተውሒድ",
+    "description": "ስለ ተውሒድ፣ ሽርክና የእምነት መሠረቶች የሚያብራራ 88 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am_eltawheed_elmoyasar.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2823526",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.2 MB",
+    "pages": 88
+  },
+  {
+    "title": "ፍጥረተ ዓለምን የፈጠረው ማን ነው? እኔንስ የፈጠረኝ ማን ነው? ለምንስ ፈጠረኝ?",
+    "author": "የኢስላማዊ ይዘት በቋንቋዎች ሳይንሳዊ ቡድን",
+    "category": "አቂዳና ተውሒድ",
+    "description": "ስለ ፍጥረትና የሰው ልጅ የተፈጠረበት ዓላማ የሚያነሳ 43 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/arc_am-who-created-the-universe-new.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2839463",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.95 MB",
+    "pages": 43
+  },
+  {
+    "title": "ታላቅ ምክር ለአድሱ ትውልድ",
+    "author": "ደግሞ ማረም፦ ጀማል ሙሐመድ አህመድ (አቡራፊዕ)",
+    "category": "ዳዕዋና አኽላቅ",
+    "description": "በጥበብና በመረጃ ወደ እስልምና የሚጣራ 118 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am_alnase7a_alkobrah.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2827665",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.3 MB",
+    "pages": 118
+  },
+  {
+    "title": "የሐጅ መርሆዎች",
+    "author": "ዐብዱረሕማን ቢን መዓላ አል-ሉወይሒቅ",
+    "category": "ሐጅና ዑምራ",
+    "description": "የሐጅ መርሆዎችንና አፈጻጸሙን የሚያብራራ 28 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am_adab_alhajj.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2827023",
+    "sourceName": "IslamHouse",
+    "fileSize": "269.2 KB",
+    "pages": 28
+  },
+  {
+    "title": "የሐጅ ስራዎች",
+    "author": "ዐብዱረሕማን ቢን መዓላ አል-ሉወይሒቅ",
+    "category": "ሐጅና ዑምራ",
+    "description": "የሐጅ ስራዎችን በቅደም ተከተል የሚያብራራ 10 ገጽ መመሪያ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am_a3mal_alhajj.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2827021",
+    "sourceName": "IslamHouse",
+    "fileSize": "265.7 KB",
+    "pages": 10
+  },
+  {
+    "title": "የኡምራ ስራዎች",
+    "author": "ሸይኽ ሙሐመድ ቢን ሳሊህ አል-ዑሰይሚን",
+    "category": "ሐጅና ዑምራ",
+    "description": "የዑምራ ስራዎችን በዝርዝር የሚያብራራ መጽሐፍ። የPDF ፋይሉ 23.98 MB ነው።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-a3mal-al3umrah.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2827019",
+    "sourceName": "IslamHouse",
+    "fileSize": "23.98 MB"
+  },
+  {
+    "title": "የሐጅ ጉዞ የጀመረ ሰው ወደ ምቃት ሲደረስ ሊከተላቸው የሚገባው ደንቦች",
+    "author": "ዐብዱረዛቅ ዐብዱልሙሕሲን አል-ዐባድ",
+    "category": "ሐጅና ዑምራ",
+    "description": "ወደ ምቃት ሲደረስ ሊከተሉ የሚገቡ ደንቦችን የሚያብራራ 14 ገጽ መመሪያ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am_Adab_alhajj_fe_almeqat.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2827015",
+    "sourceName": "IslamHouse",
+    "fileSize": "359.5 KB",
+    "pages": 14
   }
 ];
