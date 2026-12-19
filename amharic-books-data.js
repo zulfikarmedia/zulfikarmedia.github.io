@@ -436,12 +436,12 @@ window.ZM_AMHARIC_BOOKS = [
     "title": "ፍጥረተ ዓለምን የፈጠረው ማን ነው? እኔንስ የፈጠረኝ ማን ነው? ለምንስ ፈጠረኝ?",
     "author": "የኢስላማዊ ይዘት በቋንቋዎች ሳይንሳዊ ቡድን",
     "category": "አቂዳና ተውሒድ",
-    "description": "ስለ ፍጥረትና የሰው ልጅ የተፈጠረበት ዓላማ የሚያነሳ 43 ገጽ መጽሐፍ።",
-    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/arc_am-who-created-the-universe-new.pdf",
-    "sourceUrl": "https://islamhouse.com/am/books/2839463",
+    "description": "ስለ ፍጥረተ ዓለም፣ የሰው ልጅ የተፈጠረበት ዓላማና የፈጣሪ ማንነት የሚያብራራ 34 ገጽ የተዘመነ እትም።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am-man-kholaqo-alkaun-1.0.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2842639",
     "sourceName": "IslamHouse",
-    "fileSize": "1.95 MB",
-    "pages": 43
+    "fileSize": "1.29 MB",
+    "pages": 34
   },
   {
     "title": "ታላቅ ምክር ለአድሱ ትውልድ",
@@ -496,5 +496,48 @@ window.ZM_AMHARIC_BOOKS = [
     "sourceName": "IslamHouse",
     "fileSize": "359.5 KB",
     "pages": 14
+  },
+  {
+    "title": "የፆመኛ ሙስሊም መመሪያ",
+    "author": "Osoul Center Team",
+    "category": "ፊቅህ",
+    "description": "የረመዳን ጾምን ለመፈጸም የሚያግዝ 52 ገጽ መመሪያ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-rulings-on-fasting.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2846715",
+    "sourceName": "IslamHouse",
+    "fileSize": "3.53 MB",
+    "pages": 52
+  },
+  {
+    "title": "የሙስሊም ምሽግ ከቁርኣንና ሐዲሥ የተውጣጡ ዚክሮች",
+    "author": "ዶ/ር ሰዒድ ቢን ዐሊ ቢን ወህፍ አል-ቃሕጣኒ",
+    "category": "ዱዓና አዝካር",
+    "description": "ከቁርኣንና ሐዲሥ የተውጣጡ ዚክሮችን የያዘ 176 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am_hisnulmuslim.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2846941",
+    "sourceName": "IslamHouse",
+    "fileSize": "2.51 MB",
+    "pages": 176
+  },
+  {
+    "title": "ሀድይ፣ ኡዱሒያና እርድን የተመለከቱ ህግጋት",
+    "author": "የመስጂደል ሐራምና መስጂደ ነበዊ ሳይንሳዊ ኮሚቴ",
+    "category": "ፊቅህ",
+    "description": "ስለ ሀድይ፣ ኡዱሒያና እርድ ህግጋት የሚያብራራ 16 ገጽ መጽሐፍ።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/risala_am_ahkam-hadyi.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2842670",
+    "sourceName": "IslamHouse",
+    "fileSize": "1.12 MB",
+    "pages": 16
+  },
+  {
+    "title": "የዑምራ አፈፃፀምና ህግጋት አጭር ማብራሪያ",
+    "author": "የኢስላማዊ ይዘት በቋንቋዎች ሳይንሳዊ ቡድን",
+    "category": "ሐጅና ዑምራ",
+    "description": "የዑምራን አፈጻጸምና ህግጋት የሚያብራራ መመሪያ። የPDF ፋይሉ 18.02 MB ነው።",
+    "pdf": "https://d1.islamhouse.com/data/am/ih_books/single/am-almukhtasar-fi-sifat-aleumrat-wa-ahkamihad3.pdf",
+    "sourceUrl": "https://islamhouse.com/am/books/2840469",
+    "sourceName": "IslamHouse",
+    "fileSize": "18.02 MB"
   }
 ];
