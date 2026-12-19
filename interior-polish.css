@@ -1,0 +1,44 @@
+/* ZULFIKAR MEDIA — consistent interior page polish */
+:root{--ip-forest:#123d30;--ip-deep:#09271f;--ip-gold:#d9bd7c;--ip-paper:#f5f6f1;--ip-ink:#243a32;--ip-line:#e0e8df;--ip-shadow:0 12px 30px rgba(16,43,35,.075)}
+body.page-quran,body.page-books,body.page-audio,body.page-islamhouse{background:linear-gradient(180deg,#fafaf6,#eff3ed);color:var(--ip-ink)}
+.page-books header,.page-audio header,.page-islamhouse header,.page-quran .qm-top{background:linear-gradient(112deg,#09251d,#174b39);border-bottom:1px solid rgba(217,189,124,.5);box-shadow:0 7px 22px rgba(7,31,23,.12)}
+.page-books header a,.page-audio header a,.page-islamhouse header a,.page-quran .qm-top a{transition:color .18s}
+.page-books header a:hover,.page-audio header a:hover,.page-islamhouse header a:hover,.page-quran .qm-top a:hover{color:#fff}
+.page-books .hero,.page-audio .hero,.page-islamhouse .hero,.page-quran .qm-hero{position:relative;overflow:hidden;border:1px solid rgba(217,189,124,.72);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,#2a624c 0%,#174638 48%,#0c2922 100%);box-shadow:var(--ip-shadow)}
+.page-books .hero:after,.page-audio .hero:after,.page-islamhouse .hero:after{content:"";position:absolute;inset:12px;border:1px solid rgba(241,222,177,.15);border-radius:17px;pointer-events:none}
+.page-books .hero h1,.page-audio .hero h1,.page-islamhouse .hero h1{letter-spacing:.1px;text-shadow:0 3px 16px rgba(0,0,0,.15)}
+.page-books .tools input,.page-books .tools select,.page-audio .filter,.page-islamhouse .filters button{transition:border-color .18s,box-shadow .18s,transform .18s}
+.page-books .tools input:focus,.page-books .tools select:focus{border-color:#b99a58;box-shadow:0 0 0 3px rgba(217,189,124,.2);outline:0}
+.page-books .chips button,.page-audio .filter,.page-islamhouse .filters button{border-radius:999px}
+.page-books .chips button[aria-pressed=true],.page-audio .filter.active,.page-islamhouse .filters button.active{background:linear-gradient(135deg,#1d5b43,#0e382a);border-color:#174638;box-shadow:0 5px 14px rgba(16,65,46,.16)}
+.page-books .book,.page-audio .media-card,.page-islamhouse .item{border:1px solid var(--ip-line);border-radius:19px;background:rgba(255,255,255,.96);box-shadow:0 7px 22px rgba(16,43,35,.055);transition:transform .2s,box-shadow .2s,border-color .2s}
+.page-books .book:hover,.page-audio .media-card:hover,.page-islamhouse .item:hover{transform:translateY(-4px);border-color:#d7c18b;box-shadow:0 15px 32px rgba(16,43,35,.105)}
+.page-books .cover{border-radius:13px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.page-books .book h2,.page-audio .media-card h2,.page-islamhouse .item h3{letter-spacing:-.1px}
+.page-books .read,.page-books .actions a,.page-audio .download,.page-islamhouse .item a{border-radius:999px;transition:transform .18s,box-shadow .18s,background .18s}
+.page-books .read:hover,.page-books .actions a:hover,.page-audio .download:hover,.page-islamhouse .item a:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(16,43,35,.15)}
+.page-books .audio-link{border-radius:14px}
+.page-audio .stat{border-radius:17px;box-shadow:0 5px 17px rgba(16,43,35,.045)}
+.page-audio .stat strong{color:#174b38}
+.page-audio .media-card img{border-radius:13px;background:#f1f4ef}
+.page-audio audio,.page-audio video{outline:1px solid #e4eae2}
+.page-islamhouse .note{border-radius:15px;background:linear-gradient(110deg,#fffaf0,#f3f7ef);border-color:#e7dfc8}
+.page-islamhouse .group h2{padding:0 0 10px 2px;border-bottom:1px solid #d8e3d8}
+.page-islamhouse .item{padding:17px}
+.page-islamhouse .item a{margin-top:auto}
+.page-quran .qm-wrap{max-width:900px}
+.page-quran .qm-card{border:1px solid #e1e8df;border-radius:21px;background:#fff;box-shadow:0 9px 26px rgba(16,43,35,.055)}
+.page-quran .qm-ayah{padding:28px 5px;border-bottom-color:#e8eee7}
+.page-quran .qm-ayah-no{background:#edf4ed;border:1px solid #dce8dc}
+.page-quran .qm-controls select,.page-quran .qm-controls input,.page-quran .qm-controls button,.page-quran .qm-pager button{border-radius:13px;transition:box-shadow .18s,border-color .18s,transform .18s}
+.page-quran .qm-controls select:focus,.page-quran .qm-controls input:focus{outline:0;border-color:#b99a58;box-shadow:0 0 0 3px rgba(217,189,124,.2)}
+.page-quran .qm-controls button,.page-quran .qm-audio{background:linear-gradient(135deg,#174b38,#092b21)}
+.page-quran .qm-audio{border-radius:20px;box-shadow:0 12px 27px rgba(16,43,35,.12)}
+.page-quran .qm-source{border:1px solid #e1e9df;background:#f4f7f2;border-radius:16px}
+.page-quran .qm-pager button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 15px rgba(16,43,35,.09)}
+@media(max-width:600px){
+ .page-books .hero,.page-audio .hero,.page-islamhouse .hero{border-radius:19px}
+ .page-books .book,.page-audio .media-card,.page-islamhouse .item{border-radius:16px}
+ .page-quran .qm-card{border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){.page-books .book,.page-audio .media-card,.page-islamhouse .item,.page-books .read,.page-books .actions a{transition:none}}
