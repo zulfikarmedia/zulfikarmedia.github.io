@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c2922">
+<meta name="description" content="በኢትዮጵያ ያሉ መስጂዶችን በአቅራቢያ፣ በከተማ እና በካርታ ይፈልጉ።">
+<title>የመስጂዶች ፈላጊ | ZULFIKAR MEDIA</title>
+<link rel="icon" href="zulfikar-logo-128.jpg?v=4" type="image/jpeg">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+:root{--g:#0c2922;--g2:#174638;--gold:#d9bd7c;--cream:#f7f6f0;--ink:#243a32;--muted:#68766e}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,#0c2922,#205541);color:#fff;padding:16px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;color:#f3dfad;text-decoration:none;font-weight:800;letter-spacing:.4px}.brand img{width:42px;height:42px;border-radius:12px}
+.back{color:#f3dfad;text-decoration:none;border:1px solid #d9bd7c88;border-radius:25px;padding:7px 14px;font-size:13px}
+main{max-width:1120px;margin:auto;padding:28px 16px 50px}
+.hero{text-align:center;margin:6px auto 22px}.hero h1{margin:0;color:var(--g2);font-size:clamp(25px,4vw,36px)}.hero p{margin:7px auto;color:var(--muted);max-width:720px}
+.panel{background:#fff;border:1px solid #e3e8df;border-radius:18px;padding:17px;box-shadow:0 8px 24px #102e270b}
+.searchrow{display:flex;gap:9px;flex-wrap:wrap}.searchrow input{flex:1 1 220px;min-width:0;padding:13px 14px;border:1px solid #d5ded6;border-radius:11px;font:inherit;font-size:15px}.btn{border:0;border-radius:11px;padding:12px 16px;background:var(--g2);color:#fff;font:700 14px Arial,sans-serif;cursor:pointer}.btn.gold{background:#ead6a3;color:#17382e}.btn:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.status{min-height:26px;color:var(--muted);font-size:13px;margin:10px 2px 0}.mapwrap{margin-top:16px;overflow:hidden;border:1px solid #dfe6df;border-radius:16px}#map{height:clamp(340px,56vh,560px);width:100%;background:#e9eee8}
+.results-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 2px 9px}.results-head h2{font-size:19px;margin:0;color:var(--g2)}#count{font-size:13px;color:var(--muted)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mosque{border:1px solid #e4e9e2;border-radius:13px;padding:13px;background:#fff;min-width:0}.mosque strong{display:block;color:var(--g2);font-size:15px;overflow-wrap:anywhere}.mosque small{display:block;color:var(--muted);margin:4px 0 9px;overflow-wrap:anywhere}.mosque a{display:inline-block;color:#17634a;font-size:13px;font-weight:700;text-decoration:none;margin-right:12px}
+.notice{margin-top:15px;padding:13px 15px;background:#f1f4ed;border:1px solid #e0e7dc;border-radius:12px;color:#56675d;font-size:12px}.notice a{color:#17634a;font-weight:700}
+footer{text-align:center;color:#718078;font-size:12px;padding:18px}
+.leaflet-popup-content{font-family:Arial,sans-serif;line-height:1.6}
+@media(max-width:650px){main{padding:20px 12px 38px}.panel{padding:12px}.list{grid-template-columns:1fr}.actions .btn{flex:1 1 130px}header{padding:13px 15px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./"><img src="zulfikar-logo-128.jpg?v=4" alt="">ZULFIKAR MEDIA</a><a class="back" href="./">← ወደ መነሻ ገጽ</a></header>
+<main>
+<section class="hero"><h1>🕌 የመስጂዶች ፈላጊ</h1><p>በኢትዮጵያ ያሉ መስጂዶችን በአቅራቢያዎ ወይም በከተማ ስም ይፈልጉ።</p></section>
+<section class="panel" aria-label="የመስጂድ ፍለጋ">
+<div class="searchrow"><input id="place" type="search" placeholder="የከተማ፣ የአካባቢ ወይም የዞን ስም ያስገቡ..." autocomplete="off"><button class="btn" id="search">ቦታ ፈልግ</button></div>
+<div class="actions"><button class="btn gold" id="near">📍 በአቅራቢያዬ ፈልግ</button><button class="btn" id="visible">በካርታው ያሉትን ፈልግ</button><button class="btn gold" id="reset">🇪🇹 ኢትዮጵያን አሳይ</button></div>
+<p class="status" id="status" role="status" aria-live="polite">በከተማ ስም ይፈልጉ ወይም የአቅራቢያ ፍለጋን ይጠቀሙ።</p>
+<div class="mapwrap"><div id="map" aria-label="የመስጂዶች ካርታ"></div></div>
+<div class="results-head"><h2>የተገኙ መስጂዶች</h2><span id="count">0</span></div>
+<div class="list" id="results"></div>
+<div class="notice">መረጃው ከOpenStreetMap የህዝብ መዝገብ ይመጣል። ሁሉም መስጂዶች ገና በካርታው ላይ ላይመዘገቡ ይችላሉ፤ ስለዚህ ዝርዝሩ ሙሉ መሆኑ አይረጋገጥም። የጎደለ ወይም የተሳሳተ ቦታ ለማሳወቅ <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">OpenStreetMap ላይ ማስተካከያ ያቅርቡ</a>። የካርታ መረጃ © OpenStreetMap contributors.</div>
+</section>
+</main>
+<footer>© 2026 ZULFIKAR MEDIA</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const map=L.map("map",{scrollWheelZoom:false}).setView([9.145,40.4897],6);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).addTo(map);
+const markers=L.featureGroup().addTo(map);let busy=false;
+const endpoints=["https://ethiopia.overpass.openplaceguide.org/api/interpreter","https://overpass-api.de/api/interpreter"];
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function setStatus(t){$("status").textContent=t}
+function label(tags){return tags.name||tags["name:am"]||tags["name:ar"]||tags["name:en"]||"ስም ያልተመዘገበ መስጂድ"}
+function coords(el){if(el.lat!=null&&el.lon!=null)return [el.lat,el.lon];if(el.center)return [el.center.lat,el.center.lon];return null}
+function links(lat,lon,id,type){const osm="https://www.openstreetmap.org/"+type+"/"+id;const dir="https://www.google.com/maps/dir/?api=1&destination="+lat+","+lon;return {osm,dir}}
+function render(elements){
+ markers.clearLayers();$("results").innerHTML="";
+ const seen=new Set(),items=[];
+ elements.forEach(el=>{const p=coords(el);if(!p)return;const key=el.type+"/"+el.id;if(seen.has(key))return;seen.add(key);items.push({el,p,t:el.tags||{},name:label(el.tags||{})})});
+ items.sort((a,b)=>a.name.localeCompare(b.name,"am"));
+ items.forEach(({el,p,t,name})=>{
+  const url=links(p[0],p[1],el.id,el.type);
+  const popup="<strong>"+esc(name)+"</strong><br>"+esc(t["addr:city"]||t["addr:suburb"]||t["addr:street"]||"አድራሻ አልተመዘገበም")+"<br><a target='_blank' rel='noopener' href='"+url.dir+"'>አቅጣጫ ያግኙ</a>";
+  L.marker(p).bindPopup(popup).addTo(markers);
+  const card=document.createElement("article");card.className="mosque";
+  card.innerHTML="<strong>"+esc(name)+"</strong><small>"+esc([t["addr:city"],t["addr:suburb"],t["addr:street"]].filter(Boolean).join(" • ")||"ትክክለኛ የጎዳና አድራሻ አልተመዘገበም")+"</small><a href='"+url.dir+"' target='_blank' rel='noopener'>አቅጣጫ ↗</a><a href='"+url.osm+"' target='_blank' rel='noopener'>የመረጃ ምንጭ ↗</a>";
+  card.addEventListener("click",e=>{if(e.target.tagName==="A")return;map.setView(p,17);markers.eachLayer(m=>{if(m.getLatLng().lat===p[0]&&m.getLatLng().lng===p[1])m.openPopup()})});
+  $("results").appendChild(card);
+ });
+ $("count").textContent=items.length+" መስጂዶች";
+ if(items.length) {const b=markers.getBounds();if(b.isValid())map.fitBounds(b.pad(.15),{maxZoom:15})}
+ else $("results").innerHTML="<p style='color:#68766e'>በዚህ አካባቢ የተመዘገበ መስጂድ አልተገኘም። ሌላ አካባቢ ይሞክሩ።</p>";
+ return items.length;
+}
+async function query(q){
+ if(busy)return;busy=true;$("search").disabled=$("near").disabled=$("visible").disabled=true;
+ setStatus("መስጂዶችን በመፈለግ ላይ…");
+ try{
+  let data=null,last=null;
+  for(const endpoint of endpoints){
+   try{const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(q),signal:AbortSignal.timeout(45000)});if(!res.ok)throw new Error("HTTP "+res.status);data=await res.json();break}catch(e){last=e}
+  }
+  if(!data)throw last||new Error("API unavailable");
+  const n=render(data.elements||[]);setStatus(n? n+" መስጂዶች ተገኝተዋል።":"ውጤት አልተገኘም፤ ሌላ ቦታ ይሞክሩ።");
+ }catch(e){setStatus("ፍለጋው አልተሳካም። የኢንተርኔት ግንኙነትን ይፈትሹና እንደገና ይሞክሩ።")}
+ finally{busy=false;$("search").disabled=$("near").disabled=$("visible").disabled=false}
+}
+function around(lat,lon,radius){return '[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["building"="mosque"](around:'+radius+','+lat+','+lon+');nwr["place_of_worship"="mosque"](around:'+radius+','+lat+','+lon+'););out center tags;'}
+$("near").addEventListener("click",()=>{
+ if(!navigator.geolocation){setStatus("ይህ መሣሪያ የአካባቢ መረጃን አይደግፍም።");return}
+ setStatus("የአካባቢዎን ፈቃድ በመጠበቅ ላይ…");
+ navigator.geolocation.getCurrentPosition(pos=>{const {latitude:lat,longitude:lon}=pos.coords;map.setView([lat,lon],14);query(around(lat,lon,12000))},()=>setStatus("የአካባቢ ፈቃድ አልተገኘም። በከተማ ስም ይፈልጉ።"),{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+});
+$("search").addEventListener("click",async()=>{
+ const place=$("place").value.trim();if(!place){setStatus("እባክዎ የከተማ ወይም የአካባቢ ስም ያስገቡ።");return}
+ setStatus("የተጻፈውን ቦታ በመፈለግ ላይ…");
+ try{const u="https://nominatim.openstreetmap.org/search?format=jsonv2&country=Ethiopia&limit=1&q="+encodeURIComponent(place+", Ethiopia");const res=await fetch(u,{headers:{Accept:"application/json"}});if(!res.ok)throw 0;const a=await res.json();if(!a.length)throw 0;const lat=Number(a[0].lat),lon=Number(a[0].lon);map.setView([lat,lon],13);await query(around(lat,lon,9000))}
+ catch(e){setStatus("ቦታው አልተገኘም። ስሙን በሌላ አጻጻፍ ይሞክሩ።")}
+});
+$("place").addEventListener("keydown",e=>{if(e.key==="Enter")$("search").click()});
+$("visible").addEventListener("click",()=>{const b=map.getBounds(),s=b.getSouth(),w=b.getWest(),n=b.getNorth(),e=b.getEast();if(b.getNorthEast().distanceTo(b.getSouthWest())>180000){setStatus("እባክዎ በካርታው ላይ ወደ አካባቢው በቅርብ ያሳድጉ።");return}query('[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"]('+s+','+w+','+n+','+e+');nwr["building"="mosque"]('+s+','+w+','+n+','+e+');nwr["place_of_worship"="mosque"]('+s+','+w+','+n+','+e+'););out center tags;')});
+$("reset").addEventListener("click",()=>{map.setView([9.145,40.4897],6);markers.clearLayers();$("results").innerHTML="";$("count").textContent="0";setStatus("ኢትዮጵያ በካርታው ላይ ታይታለች። በአካባቢ ወይም በከተማ ይፈልጉ።")});
+})();
+</script>
+</body>
+</html>
