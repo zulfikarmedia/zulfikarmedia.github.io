@@ -622,11 +622,11 @@ footer{border-top:1px solid #d9bd7c33}
 .teacher-directory-shortcut a:before{content:"";position:absolute;z-index:-1;inset:12px;border:1px solid #d9bd7c55;border-radius:20px;pointer-events:none}
 .teacher-directory-shortcut a:after{content:"";position:absolute;z-index:-1;width:380px;height:380px;left:-120px;top:-150px;border:1px solid #d9bd7c22;border-radius:50%;box-shadow:0 0 0 24px #d9bd7c09,0 0 0 52px #d9bd7c07,0 0 0 82px #d9bd7c05}
 .teacher-directory-shortcut a:hover{transform:translateY(-4px);box-shadow:0 23px 48px #102e2730}
-.teacher-directory-copy{grid-column:1;grid-row:1;align-self:center;min-width:0;text-align:right;padding:5px 8px}
+.teacher-directory-copy{grid-column:1;grid-row:1;align-self:center;min-width:0;direction:ltr;text-align:left;padding:5px 8px}
 .teacher-directory-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px;color:#e4c982;font-size:12px;font-weight:800;letter-spacing:.6px}
 .teacher-directory-kicker:before{content:"";width:28px;height:1px;background:#d9bd7c}
-.teacher-directory-copy strong{display:block;color:#fff4d9;font-size:clamp(25px,3vw,36px);line-height:1.45;font-weight:900}
-.teacher-directory-copy small{display:block;max-width:580px;margin:10px 0 0 auto;color:#e1e9e2;font-size:clamp(14px,1.35vw,17px);line-height:1.9}
+.teacher-directory-copy strong{display:block;max-width:640px;color:#fff4d9;font-size:clamp(25px,3vw,36px);line-height:1.55;font-weight:900;letter-spacing:normal;text-wrap:balance}
+.teacher-directory-copy small{display:block;max-width:600px;margin:12px auto 0 0;color:#e1e9e2;font-size:clamp(15px,1.35vw,17px);line-height:2;letter-spacing:normal;text-wrap:pretty}
 .teacher-directory-stats{display:flex;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:22px;color:#f3e4bd;font-size:13px;font-weight:800}
 .teacher-directory-stats span{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #d9bd7c4d;border-radius:12px;background:#ffffff0b}
 .teacher-directory-stats b{color:#f5d78f;font-size:18px}
@@ -924,7 +924,7 @@ function toggleIslamicApps(){
 
 <section class="teacher-directory-shortcut" aria-label="የመምህራን ደርሶችን በቀላሉ ለማውጣት">
  <a href="teachers.html">
-  <span class="teacher-directory-copy">
+  <span class="teacher-directory-copy" dir="ltr" lang="am">
    <span class="teacher-directory-kicker">ZULFIKAR MEDIA · የእውቀት ማዕከል</span>
    <strong>የመምህራን ደርሶችን በቀላሉ ለማውጣት</strong>
    <small>የሚፈልጉትን ደርስ በመምህር፣ በኪታብ ወይም በትምህርት ዘርፍ በቀላሉ ያግኙ። የተደራጁ የድምፅና የትምህርት ሀብቶችን በአንድ ቦታ ይከታተሉ።</small>
