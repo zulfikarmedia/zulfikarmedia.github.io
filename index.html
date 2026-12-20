@@ -590,6 +590,30 @@ footer{border-top:1px solid #d9bd7c33}
 </style>
 <link rel="stylesheet" href="design-system.css?v=1">
 <link rel="stylesheet" href="visual-refresh.css?v=1">
+
+<style id="zm-unified-search-home">
+.zm-unified-search{padding:clamp(34px,5vw,62px) 6%;background:linear-gradient(125deg,#0b2922 0%,#123e32 58%,#1b493a 100%);position:relative;overflow:hidden}
+.zm-unified-search:before{content:"";position:absolute;width:340px;height:340px;border:1px solid #d9bd7950;border-radius:50%;right:-115px;top:-180px;box-shadow:0 0 0 28px #d9bd7910,0 0 0 58px #d9bd7909}
+.zm-unified-search-inner{max-width:1160px;margin:auto;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;position:relative;z-index:1}
+.zm-unified-search-copy{color:#fff}
+.zm-unified-search-kicker{display:inline-block;color:#e4c77e;font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:9px}
+.zm-unified-search-copy h2{font-size:clamp(25px,3vw,36px);line-height:1.4;margin:0 0 10px;color:#fff}
+.zm-unified-search-copy p{font-size:15px;line-height:1.9;color:#e2eae4;margin:0;max-width:570px}
+.zm-unified-search-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.zm-unified-search-tags span{font-size:12px;color:#f3e6c6;border:1px solid #d9bd7955;background:#ffffff0b;border-radius:30px;padding:6px 11px}
+.zm-unified-search-form{background:#fff;border:1px solid #e5d5aa;border-radius:19px;padding:clamp(17px,2.4vw,25px);box-shadow:0 18px 45px #031b1645}
+.zm-unified-search-label{display:block;color:#234537;font-size:14px;font-weight:800;margin-bottom:10px}
+.zm-unified-search-control{display:flex;align-items:center;gap:8px;border:1px solid #dce5dc;border-radius:12px;padding:6px 7px 6px 13px;background:#fbfcf8}
+.zm-unified-search-control>span{font-size:27px;color:#987a3c;line-height:1}
+.zm-unified-search-control input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:#1b382d;font:inherit;font-size:14px;padding:10px 2px}
+.zm-unified-search-control button{border:0;border-radius:9px;background:#174638;color:#fff;padding:11px 16px;font:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}
+.zm-unified-search-control button:hover{background:#23614b}
+.zm-unified-search-more{display:inline-block;margin-top:12px;color:#80652e;text-decoration:none;font-size:13px;font-weight:700}
+.zm-unified-search-more:hover{text-decoration:underline}
+@media(max-width:760px){.zm-unified-search-inner{grid-template-columns:1fr;gap:22px}.zm-unified-search{padding:34px 5%}.zm-unified-search-copy p{font-size:14px}.zm-unified-search-form{padding:16px;border-radius:15px}}
+@media(max-width:390px){.zm-unified-search-control{gap:5px;padding-left:9px}.zm-unified-search-control input{font-size:12px}.zm-unified-search-control button{padding:10px 11px;font-size:12px}}
+</style>
+
 </head>
 
 <body>
@@ -633,6 +657,23 @@ footer{border-top:1px solid #d9bd7c33}
  <div class="zm-hero-actions"><a href="learning-path.html" class="btn zm-hero-primary">እውቀትን መማር ይጀምሩ <span aria-hidden="true">←</span></a></div>
  <div class="zm-hero-trust"><span>📚 የተደራጁ ደርሶች</span><span>🎧 የድምፅ ትምህርቶች</span><span>🌙 የዕለት ዚክሮች</span></div>
 </div>
+
+</section>
+
+<section class="zm-unified-search" id="unified-search" aria-labelledby="zmUnifiedSearchTitle">
+ <div class="zm-unified-search-inner">
+  <div class="zm-unified-search-copy">
+   <span class="zm-unified-search-kicker">ONE SEARCH • ALL KNOWLEDGE</span>
+   <h2 id="zmUnifiedSearchTitle">🔎 የተዋሃደ ፍለጋ</h2>
+   <p>የሚፈልጉትን በአንድ ቦታ ያግኙ፤ መምህራንን፣ ኪታቦችን፣ ደርሶችን፣ ቪዲዮዎችንና የትምህርት ዘርፎችን በአንድ ጊዜ ይፈልጉ።</p>
+   <div class="zm-unified-search-tags" aria-label="የፍለጋ ዓይነቶች"><span>📚 ኪታቦች</span><span>🎓 መምህራንና ደርሶች</span><span>▶ ቪዲዮዎች</span><span>🕌 የእውቀት ዘርፎች</span></div>
+  </div>
+  <form class="zm-unified-search-form" action="search.html" method="get" role="search">
+   <label class="zm-unified-search-label" for="zmHomeSearch">በZULFIKAR MEDIA ውስጥ ይፈልጉ</label>
+   <div class="zm-unified-search-control"><span aria-hidden="true">⌕</span><input id="zmHomeSearch" name="q" type="search" placeholder="የመምህር፣ የኪታብ ወይም የደርስ ስም ያስገቡ…" autocomplete="off"><button type="submit">ፈልግ <span aria-hidden="true">←</span></button></div>
+   <a class="zm-unified-search-more" href="search.html">የላቀ ፍለጋን ይክፈቱ <span aria-hidden="true">↗</span></a>
+  </form>
+ </div>
 </section>
 
 <div class="app-install-bar" role="region" aria-label="ZULFIKAR MEDIA አፕ መጫኛ">
