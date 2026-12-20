@@ -1,0 +1,88 @@
+/* ZULFIKAR MEDIA — calm, accessible, unified experience system
+   A lightweight shared layer: no external fonts, scripts, images, or trackers. */
+:root{
+  color-scheme:light;
+  --zm-forest:#123d30;
+  --zm-forest-deep:#09291f;
+  --zm-forest-soft:#eaf1eb;
+  --zm-gold:#c7a568;
+  --zm-gold-soft:#f3ead5;
+  --zm-paper:#f7f8f4;
+  --zm-surface:#ffffff;
+  --zm-surface-soft:#f0f4ef;
+  --zm-ink:#20362e;
+  --zm-muted:#66766d;
+  --zm-line:#dfe7df;
+  --zm-line-strong:#cbd8cc;
+  --zm-shadow-sm:0 4px 16px rgba(14,43,32,.045);
+  --zm-shadow-md:0 10px 28px rgba(14,43,32,.075);
+  --zm-shadow-lg:0 18px 44px rgba(14,43,32,.10);
+  --zm-radius-sm:10px;
+  --zm-radius-md:16px;
+  --zm-radius-lg:22px;
+  --zm-content:1160px;
+  --zm-focus:#b58a3d;
+}
+html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--zm-paper);text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:linear-gradient(180deg,#fafbf8 0%,var(--zm-paper) 38%,#f1f4ef 100%);color:var(--zm-ink);font-family:Arial,"Noto Sans Ethiopic","Abyssinica SIL",Nyala,system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:lang(ar),[lang="ar"],[dir="rtl"],.arabic{font-family:"Noto Naskh Arabic",Amiri,"Traditional Arabic",serif;line-height:1.95}
+:lang(ar),[lang="ar"],[dir="rtl"]{unicode-bidi:isolate}
+::selection{background:#e6d4a9;color:#173a2d}
+img,video,iframe,svg{max-width:100%}
+a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+a{ text-underline-offset:3px;text-decoration-thickness:1px }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--zm-focus)!important;outline-offset:3px!important}
+button,input,select,textarea{font:inherit}
+button{min-height:42px}
+input,select,textarea{max-width:100%;border:1px solid var(--zm-line-strong);border-radius:var(--zm-radius-sm);background:#fff;color:var(--zm-ink);accent-color:var(--zm-forest)}
+input::placeholder,textarea::placeholder{color:#87948b;opacity:1}
+input:focus,select:focus,textarea:focus{border-color:#729681;box-shadow:0 0 0 3px rgba(38,100,72,.11);outline:0}
+button:disabled{cursor:not-allowed;opacity:.58}
+main{margin-inline:auto}
+h1,h2,h3,h4{color:inherit;line-height:1.5;text-wrap:pretty}
+p{overflow-wrap:break-word}
+hr{border:0;border-top:1px solid var(--zm-line);margin:24px 0}
+header{color:#f7f5ec}
+header a{color:inherit;text-decoration:none}
+header a:hover{color:#ead5a3}
+footer{background:linear-gradient(130deg,#071e17,#10382b 70%,#0a2b21);color:#e6eee7;border-top:1px solid rgba(199,165,104,.28)}
+footer a{color:#ead5a3}
+footer a:hover{color:#fff}
+.section{scroll-margin-top:24px}
+.section-title,.intro h1{letter-spacing:-.25px;text-wrap:balance}
+.subtitle{color:var(--zm-muted);line-height:1.95}
+.card,.panel,.teacher,.media-card,.item,.stage,.progress-card,.stat-card,.voice-assistant,.voice-box{border-color:var(--zm-line)}
+.card,.panel,.teacher,.media-card,.item,.stage,.progress-card,.stat-card{border-radius:var(--zm-radius-md);box-shadow:var(--zm-shadow-sm)}
+.card,.teacher,.media-card,.item{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.card:hover,.teacher:hover,.media-card:hover,.item:hover{border-color:#c9d8cc;box-shadow:var(--zm-shadow-md)}
+.card a,.btn,.button,.primary-button,.secondary-button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+.card a{ text-underline-offset:3px }
+.btn,.button,.primary-button,button.primary{border-radius:12px}
+button,.btn,.button{touch-action:manipulation}
+input[type="checkbox"],input[type="radio"]{accent-color:var(--zm-forest)}
+table{border-color:var(--zm-line)}
+th{color:#244b3b}
+td,th{border-color:var(--zm-line)}
+details{border-color:var(--zm-line)}
+summary{cursor:pointer}
+[role="status"],[aria-live="polite"]{line-height:1.8}
+.empty,.loading{color:var(--zm-muted)}
+.skeleton{background:linear-gradient(100deg,#edf1ec 20%,#f8faf7 42%,#edf1ec 64%);background-size:220% 100%}
+@media(hover:hover){
+  button:not(:disabled):hover,.btn:hover,.button:hover{filter:brightness(1.025)}
+  .card:hover,.teacher:hover,.media-card:hover,.item:hover{transform:translateY(-2px)}
+}
+@media(max-width:700px){
+  body{font-size:15px;line-height:1.78}
+  h1,h2,h3{overflow-wrap:break-word}
+  button{min-height:44px}
+  input,select,textarea{font-size:16px}
+  .section{scroll-margin-top:16px}
+}
+@media(max-width:380px){
+  body{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
