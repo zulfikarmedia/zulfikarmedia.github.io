@@ -1177,6 +1177,8 @@ function toggleIslamicApps(){
   {match:/الحصري/,file:'Hussary.jpg',page:'https://commons.wikimedia.org/wiki/File:Hussary.jpg'},
   {match:/سعد الغامدي/,file:'Saad al Ghamdi.jpg',page:'https://commons.wikimedia.org/wiki/File:Saad_al_Ghamdi.jpg'},
   {match:/ياسر الدوسري/,file:'Yasser Al-Dosari (cropped).jpg',page:'https://commons.wikimedia.org/wiki/File:Yasser_Al-Dosari_(cropped).jpg'},
+  {match:/هاني الرفاعي/,url:'https://www.assajda.com/media/person/square/hani-ar-rifai.jpg',page:'https://www.assajda.com/en/hani-ar-rifai-86.html'},
+  {match:/عبد الرشيد صوفي/,url:'https://media.way2quran.com/imgs/abdul-rashid-sufi.jpg',page:'https://way2quran.com/en/reciters/abdul-rashid-sufi'},
   {match:/المنشاوي/,file:'Al-Minshawi 1954.jpg',page:'https://commons.wikimedia.org/wiki/File:Al-Minshawi_1954.jpg'},
   {match:/أحمد بن علي العجمي/,file:'Ahmad bin Ali Al-Ajmi.png',page:'https://commons.wikimedia.org/wiki/File:Ahmad_bin_Ali_Al-Ajmi.png'},
   {match:/علي الحذيفي/,file:'Huthaify.jpg',page:'https://commons.wikimedia.org/wiki/File:Huthaify.jpg'},
@@ -1215,7 +1217,7 @@ function toggleIslamicApps(){
    const button=document.createElement('button');button.type='button';button.className='qari-card';button.dataset.qari=item.options[0].value;button.setAttribute('aria-pressed','false');
    const photo=photoSources.find(x=>x.match.test(item.ar));
    if(photo){
-    const img=document.createElement('img');img.className='qari-card-photo';img.loading='lazy';img.decoding='async';img.alt='የ'+item.name+' ፎቶ';img.referrerPolicy='no-referrer';img.src='https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/'+encodeURIComponent(photo.file)+'&width=240';
+    const img=document.createElement('img');img.className='qari-card-photo';img.loading='lazy';img.decoding='async';img.alt='የ'+item.name+' ፎቶ';img.referrerPolicy='no-referrer';img.src=photo.url||('https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/'+encodeURIComponent(photo.file)+'&width=240');
     img.onerror=()=>{const placeholder=document.createElement('span');placeholder.className='qari-card-photo qari-card-placeholder';placeholder.textContent='۞';img.replaceWith(placeholder);};button.appendChild(img);
    }else{
     const placeholder=document.createElement('span');placeholder.className='qari-card-photo qari-card-placeholder';placeholder.textContent='۞';button.appendChild(placeholder);
