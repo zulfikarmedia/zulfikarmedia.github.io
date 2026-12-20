@@ -701,6 +701,12 @@ footer{border-top:1px solid #d9bd7c33}
 .app-install-feature-actions button:disabled{opacity:.8;cursor:default;animation:none}
 .app-install-feature-actions a{color:#f0d99f;text-decoration:none;font-size:12px;font-weight:800}
 .app-install-feature-actions a:hover{text-decoration:underline}
+.app-install-visitor-count{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:17px;padding-top:13px;border-top:1px solid #e4ce9638;color:#f4e7c7;font-size:11px;font-weight:700}
+.app-install-visitor-icon{display:grid;place-items:center;width:25px;height:25px;border:1px solid #e5cc8d88;border-radius:50%;color:#f1d89d;font-size:14px}
+.app-install-visitor-label{color:#e4e9df}
+.app-install-visitor-number{display:inline-flex;align-items:center;min-width:24px;min-height:22px;color:#ffe1a0;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.app-install-visitor-number:empty:before{content:"…";color:#e4ce96}
+@media(max-width:620px){.app-install-visitor-count{justify-content:center;text-align:center;gap:7px}.app-install-visitor-label{font-size:10px}}
 .app-install-feature-spark{position:absolute;color:#e8d09a;pointer-events:none}
 .spark-one{right:8%;bottom:15%;font-size:22px;animation:appSpark 3s ease-in-out infinite}
 .spark-two{right:4%;top:22%;font-size:17px;animation:appSpark 2.3s ease-in-out infinite reverse}
@@ -766,6 +772,7 @@ footer{border-top:1px solid #d9bd7c33}
    <p>የሚወዷቸውን ደርሶች፣ ቁርአንና የእውቀት ሀብቶች በቀላሉ ለመድረስ ድረገጹን እንደ አፕ ይጠቀሙ። በሆም ስክሪንዎ ላይ ያክሉት።</p>
    <div class="app-install-benefits"><span>✓ ፈጣን መዳረሻ</span><span>✓ ሙሉ ስክሪን አጠቃቀም</span><span>✓ በአንድ ንክኪ መክፈት</span></div>
    <div class="app-install-feature-actions"><button type="button" id="appInstallButton">⬇ አፑን አሁኑኑ ይጫኑ</button><a href="install.html">የመጫኛ መመሪያ ↗</a></div>
+   <div class="app-install-visitor-count" aria-live="polite"><span class="app-install-visitor-icon" aria-hidden="true">◉</span><span class="app-install-visitor-label">እስካሁን የጎበኙን ልዩ ተጠቃሚዎች</span><span class="counterapi app-install-visitor-number" ns="zulfikarmedia.github.io" action="view" key="homepage-visitors" unique="true" noCss="true" noIcon="true" noLink="true" label=""></span></div>
   </div>
   <span class="app-install-feature-spark spark-one">✦</span><span class="app-install-feature-spark spark-two">✧</span>
  </div>
@@ -1734,6 +1741,7 @@ if ("serviceWorker" in navigator) {
 })();
 </script>
 
+<script async src="https://counterapi.com/c.js?ns=zulfikarmedia.github.io"></script>
 <script src="app-enhancements.js?v=1"></script>
 <script src="private-lock.js?v=1"></script>
 </body>
