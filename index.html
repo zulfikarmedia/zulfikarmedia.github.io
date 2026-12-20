@@ -1189,12 +1189,77 @@ function toggleIslamicApps(){
    console.warn('Additional reciters could not be loaded:',error);
    status.textContent='ተጨማሪ ቃሪኦችን ለመጫን አልተቻለም። '+(error.message||'ኢንተርኔትን ያረጋግጡ።');
   }
- })();;
+ })();
+
+ // Add only the requested missing reciters from QuranicAudio. Their files are full-surah MP3s.
+ const quranicAudioBases=new Map();
+ (async function addRequestedQuranicAudioReciters(){
+  if(!gallery)return;
+  const wanted=[
+   'Abdullah Awad al-Juhani','Abdullah Basfar','Abdur-Rahman as-Sudais','Ali Abdur-Rahman al-Huthaify',
+   'AbdulMuhsin al-Qasim','AbdulBari ath-Thubaity','Ahmed ibn Ali al-Ajmy','AbdulAzeez al-Ahmad',
+   'AbdulBaset AbdulSamad [Murattal]','AbdulWadud Haneef','Aziz Alili','AbdulBaset AbdulSamad [Mujawwad]',
+   "Al-Hussayni Al-'Azazy (with Children)",'Abdur-Razaq bin Abtan al-Dulaimi [Mujawwad]',
+   'Abdullah Khayat','Adel Kalbani','AbdulKareem Al Hazmi',"Abdul-Mun'im Abdul-Mubdi'",
+   'Abdur-Rashid Sufi','Ahmad al-Huthaify','Abu Bakr al-Shatri','Abdullah Matroud',
+   'Ahmad Nauina','Akram Al-Alaqmi','Ali Hajjaj Alsouasi','Asim Abdul Aleem','Abdallah Abdal',
+   'Abdullah Ali Jabir','Abdulrahman al-Shahat','Abdulaziz bin Saleh al-Zahrani','Alijon Qari',
+   'Ahmad Tahoun','Bandar Baleela','Badr Al Turki','Dr. Shawqy Hamed [Murattal]','Fares Abbad',
+   'Farman Shawani','Hani ar-Rifai','Hamad Sinan','Hatem Farid','Ibrahim Al-Jibrin',
+   'Imad Zuhair Hafez','Ibrahim Al Akhdar','Idrees Abkar','Khalid al-Qahtani','Khalid Al Ghamdi',
+   'Khalifah Taniji','Muhammad Siddiq al-Minshawi','Muhammad Jibreel','Muhammad al-Mehysni',
+   'Muhammad Siddiq al-Minshawi [Mujawwad]','Muhammad al-Luhaidan','Muhammad Abdul-Kareem',
+   'Mustafa al-Azawi','Muhammad Hassan','Mostafa Ismaeel','Muhammad Sulaiman Patel',
+   'Mohammad Al-Tablawi','Mohammad Ismaeel Al-Muqaddim','Muhammad Ayyoob','Muhammad Khaleel',
+   'Mahmoud Khaleel Al-Husary','Mahmoood Ali Al-Bana','Maher al-Muaiqly','Nabil ar-Rifai',
+   'Nasser Al Qatami','Peshawa Qadir al-Kurdi','Raad Mohammad al-Kurdi','Saud ash-Shuraym',
+   'Saad al-Ghamdi','Sahl Yasin','Salah Bukhatir','Saleh al Taleb','Salah al-Budair',
+   'Sadaqat Ali','Salah Al-Hashim',"Tawfeeq ibn Sa`id as-Sawa'igh",'Wadee Hammadi Al Yamani',
+   'Yasser ad-Dussary'
+  ];
+  const norm=v=>(v||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+  const wantedSet=new Set(wanted.map(norm));
+  try{
+   const response=await fetch('https://quranicaudio.com/api/qaris',{headers:{Accept:'application/json'},cache:'force-cache'});
+   if(!response.ok)throw new Error('QuranicAudio HTTP '+response.status);
+   const data=await response.json();
+   if(!Array.isArray(data))throw new Error('Invalid reciter catalogue');
+   let added=0;
+   const known=new Set(Array.from(reciter.options).map(o=>norm(o.textContent.split('·')[0])));
+   const apiSeen=new Set();
+   data.forEach(person=>{
+    if(!person||!person.id||!person.name||!person.relative_path||!String(person.file_formats||'').toLowerCase().includes('mp3'))return;
+    const nameKey=norm(person.name);
+    const aliases=[nameKey,norm(person.name.replace(/abdulwadood/gi,'abdulwadud'))];
+    if(!aliases.some(k=>wantedSet.has(k)))return;
+    if(apiSeen.has(nameKey)||[...known].some(k=>k===nameKey||k.includes(nameKey)&&nameKey.length>8||nameKey.includes(k)&&k.length>8))return;
+    apiSeen.add(nameKey);
+    const value='quranicaudio|'+person.id;
+    const label=person.name+(person.arabic_name?' · '+person.arabic_name:'');
+    const option=document.createElement('option');option.value=value;option.textContent=label;reciter.appendChild(option);
+    const base='https://download.quranicaudio.com/quran/'+person.relative_path.replace(/^\/+|\/+$/g,'')+'/';
+    quranicAudioBases.set(value,base);
+    const button=document.createElement('button');button.type='button';button.className='qari-card';button.dataset.qari=value;button.setAttribute('aria-pressed','false');
+    const portrait=document.createElement('span');portrait.className='qari-card-photo qari-card-placeholder';portrait.textContent='۞';button.appendChild(portrait);
+    const copy=document.createElement('span');copy.className='qari-card-copy';
+    const title=document.createElement('span');title.className='qari-card-name';title.textContent=person.name;copy.appendChild(title);
+    if(person.arabic_name){const arabic=document.createElement('span');arabic.className='qari-card-ar';arabic.textContent=person.arabic_name;copy.appendChild(arabic);}
+    const credit=document.createElement('span');credit.className='qari-card-credit';credit.textContent='QuranicAudio';copy.appendChild(credit);button.appendChild(copy);
+    const rank=document.createElement('span');rank.className='qari-card-rank';rank.textContent=String(gallery.querySelectorAll('.qari-card').length+1).padStart(2,'0');button.appendChild(rank);
+    button.addEventListener('click',()=>{if(panel)gallery.insertBefore(panel,button.nextSibling);reciter.value=value;reciter.dispatchEvent(new Event('change'));gallery.querySelectorAll('.qari-card').forEach(card=>card.setAttribute('aria-pressed',String(card===button)));});
+    gallery.appendChild(button);known.add(nameKey);added++;
+   });
+   updateGalleryCount();
+   if(added)console.info(added+' requested QuranicAudio reciters added to the homepage.');
+  }catch(error){console.warn('Requested QuranicAudio reciters could not be loaded:',error);}
+ })();
+
  let s=1,a=1,playing=false;
- const fullSurah=()=>reciter.value==='abdulrasheed-sufi/r3'||reciter.value.startsWith('mp3quran|');
+ const fullSurah=()=>reciter.value==='abdulrasheed-sufi/r3'||reciter.value.startsWith('mp3quran|')||reciter.value.startsWith('quranicaudio|');
  function pad(n){return String(n).padStart(3,'0');}
  function url(){
   if(reciter.value.startsWith('mp3quran|'))return (mp3QuranBases.get(reciter.value)||'')+pad(s)+'.mp3';
+  if(reciter.value.startsWith('quranicaudio|'))return (quranicAudioBases.get(reciter.value)||'')+pad(s)+'.mp3';
   if(reciter.value==='abdulrasheed-sufi/r3')return 'https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r3/'+pad(s)+'.mp3';
   return 'https://everyayah.com/data/'+reciter.value+'/'+pad(s)+pad(a)+'.mp3';
  }
