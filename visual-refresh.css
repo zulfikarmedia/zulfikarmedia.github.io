@@ -150,3 +150,20 @@ footer{background:#071b15;padding:30px 16px}
  .zm-hero h1{font-size:clamp(30px,9vw,39px)}
  .zm-hero-trust{display:grid;grid-template-columns:1fr;justify-items:center}
 }
+
+
+/* Mosque finder homepage feature */
+.mosque-home-feature{padding:clamp(28px,5vw,58px) 18px;background:linear-gradient(180deg,#f7f6f0 0%,#edf2eb 100%)}
+.mosque-home-panel{max-width:1080px;margin:auto;min-height:260px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;overflow:hidden;border:1px solid #dce5d9;border-radius:26px;background:linear-gradient(115deg,#0c2922 0%,#174638 64%,#1c5140 100%);box-shadow:0 18px 44px rgba(16,43,35,.13)}
+.mosque-home-art{position:relative;min-height:260px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,rgba(217,189,124,.17),transparent 62%)}
+.mosque-home-art svg{position:relative;z-index:1;width:min(100%,390px);height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.12))}
+.mosque-art-orbit{position:absolute;width:230px;height:230px;border:1px solid rgba(232,211,162,.22);border-radius:50%}
+.orbit-one{transform:scaleX(1.45) rotate(-24deg)}.orbit-two{transform:scaleX(1.1) rotate(38deg);width:280px;height:170px}
+.mosque-art-caption{position:absolute;bottom:15px;left:20px;color:rgba(242,231,205,.62);font-size:9px;letter-spacing:2px;font-weight:800}
+.mosque-home-copy{padding:32px clamp(22px,4vw,48px);color:#fff}
+.mosque-home-eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(231,212,168,.35);border-radius:30px;color:#ead8ad;font-size:12px;font-weight:800}
+.mosque-home-copy h2{margin:15px 0 10px;color:#fff;font-size:clamp(22px,3vw,32px);line-height:1.45}
+.mosque-home-copy p{max-width:440px;margin:0;color:rgba(255,255,255,.78);font-size:14px;line-height:1.9}
+.mosque-home-link{display:inline-flex;align-items:center;gap:18px;margin-top:21px;padding:12px 18px;border-radius:12px;background:linear-gradient(135deg,#f1dfb6,#d9bd7c);color:#17382e;text-decoration:none;font-size:14px;font-weight:800;transition:transform .2s ease,box-shadow .2s ease}
+.mosque-home-link:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.16)}
+@media(max-width:680px){.mosque-home-feature{padding:24px 13px}.mosque-home-panel{grid-template-columns:1fr;border-radius:20px}.mosque-home-art{min-height:185px}.mosque-home-art svg{width:min(88%,330px)}.mosque-art-orbit{width:170px;height:170px}.orbit-two{width:210px;height:130px}.mosque-art-caption{bottom:8px}.mosque-home-copy{padding:20px 22px 25px}.mosque-home-copy h2{margin-top:12px}.mosque-home-link{margin-top:17px}}
