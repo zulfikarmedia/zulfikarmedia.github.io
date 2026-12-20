@@ -9,6 +9,12 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
     }
+
+    // Preserve the existing public media catalogue and admin-only editing.
+    match /media001/{documentId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
     // Private submissions: only the admin can read or moderate them.
     match /mosqueSubmissions/{documentId} {
       allow read: if isAdmin();
