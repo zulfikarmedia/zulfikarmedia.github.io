@@ -1198,7 +1198,14 @@ function toggleIslamicApps(){
   {match:/بندر بليلة|بندر بليلة|Bandar Baleela/i,file:'Bandar Baleela.jpg',page:'https://commons.wikimedia.org/wiki/File:Bandar_Baleela.jpg'},
   {match:/رعد محمد الكردي|Raad Al.?Kurdi/i,file:'Raad Mohammad Al Kurdi.png',page:'https://commons.wikimedia.org/wiki/File:Raad_Mohammad_Al_Kurdi.png'},
   {match:/عبدالباري الثبيتي|عبد الباري الثبيتي|Abdul.?Bari.*Thubaity/i,file:"Abdulbari ath-Thubaity delivering sermon at Prophet's Mosque Medina.jpg",page:"https://commons.wikimedia.org/wiki/File:Abdulbari_ath-Thubaity_delivering_sermon_at_Prophet's_Mosque_Medina.jpg"},
-  {match:/عادل الكلباني|Adel Al.?Kalbani/i,file:'Kalbani.jpg',page:'https://commons.wikimedia.org/wiki/File:Kalbani.jpg'}
+  {match:/عادل الكلباني|Adel Al.?Kalbani/i,file:'Kalbani.jpg',page:'https://commons.wikimedia.org/wiki/File:Kalbani.jpg'},
+  {match:/فارس عباد|Fares Abbad/i,url:'https://media.way2quran.com/imgs/fares-abbad.jpg',page:'https://www.way2quran.com/en/reciters/fares-abbad'},
+  {match:/إدريس أبكر|ادريس ابكر|Idris Abkar|Idrees Abkar/i,url:'https://media.way2quran.com/imgs/idris-abkar.jpg',page:'https://www.way2quran.com/en/reciters/idris-abkar'},
+  {match:/عمر القزابري|Omar Al.?Qazabri/i,url:'https://media.way2quran.com/imgs/omar-al-qazabri.jpg',page:'https://stg-way.way2quran.com/en/reciters/omar-al-qazabri'},
+  {match:/توفيق الصايغ|توفيق الصائغ|Tawfiq Al.?Saigh/i,url:'https://i0.wp.com/quran-uni.com/wp-content/uploads/tawfiq-alsaigh.jpg?fit=600%2C600&ssl=1',page:'https://quran-uni.com/radio/إذاعة-الشيخ-توفيق-الصايغ/?lang=en'},
+  {match:/ناصر القطامي|Nasser Al.?Qatami/i,url:'https://cdn.prayer-now.com/qcloud/uploads/images/5754079087165440.jpg',page:'https://app.prayer-now.com/en/app/quran/nasser-al-qatami-muratalun/5963192723308544'},
+  {match:/خالد الجليل|Khalid Al.?Jalil/i,url:'https://i1.sndcdn.com/artworks-nhsAyNHwj7xvmAVL-7USMEw-t1080x1080.jpg',page:'https://soundcloud.com/ahmed-safwat-334439201/mp3-1'},
+  {match:/عبدالله كامل|Abdullah Kamil/i,url:'https://www.aljazeera.net/wp-content/uploads/2023/04/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87-%D9%83%D8%A7%D9%85%D9%84-1682605110.jpg?quality=80&resize=1920%2C1280',page:'https://www.aljazeera.net/news/2023/4/27/اشتهر-بتلاوته-العذبة-ومواقفه-الطريفة-وفاة-القارئ-المصري-الشاب-عبد-الله-كامل'}
  ];
  const makeDynamicPortrait=(latin,arabic)=>{
   const photo=photoSources.find(x=>x.match.test((arabic||'')+' '+(latin||'')));
