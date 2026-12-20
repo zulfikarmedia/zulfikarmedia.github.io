@@ -86,3 +86,39 @@ summary{cursor:pointer}
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Calm interaction and a simpler, easier-to-scan homepage navigation */
+#zmSplash{display:none!important}
+.app-install-feature-icon,.app-install-ring,.app-install-live-dot,
+.app-install-feature-actions button,.app-install-feature-spark{animation:none!important}
+.app-install-feature-spark{display:none!important}
+.app-install-feature-icon{transform:none!important}
+.app-install-feature-actions button{box-shadow:0 5px 14px rgba(3,26,20,.22)!important}
+.app-install-feature-actions button:hover{transform:translateY(-1px)!important;filter:none!important}
+.zm-hero:before,.zm-hero:after{animation:none!important;opacity:.55}
+.zm-main-header{gap:clamp(10px,1.6vw,22px)}
+.zm-primary-nav{display:flex;flex-wrap:wrap;row-gap:5px}
+.zm-primary-nav a{border-radius:8px}
+.zm-primary-nav a:focus-visible{outline-offset:1px}
+@media(max-width:980px){
+ .zm-main-header{display:flex;flex-wrap:wrap;justify-content:space-between}
+ .zm-primary-nav{order:3;flex:1 0 100%;justify-content:center}
+ .zm-header-actions{margin-left:auto}
+}
+@media(max-width:600px){
+ .zm-main-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand actions" "nav nav";align-items:center;gap:10px!important;padding:12px 4%!important}
+ .zm-main-header>.zm-brand{grid-area:brand;min-width:0}
+ .zm-main-header>.zm-header-actions{grid-area:actions;margin:0}
+ .zm-main-header>.zm-primary-nav{grid-area:nav;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px!important;max-width:none;justify-content:stretch;overflow:visible;padding-top:7px;border-top:1px solid rgba(255,255,255,.12)}
+ .zm-primary-nav a{display:flex;align-items:center;justify-content:center;min-height:38px;padding:7px 4px!important;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.045);font-size:11px;line-height:1.45;text-align:center;white-space:normal}
+ .zm-primary-nav a:after{display:none}
+ .zm-primary-nav .zm-nav-search{background:rgba(215,185,111,.13);border-color:rgba(215,185,111,.35);color:#f4dfae}
+ .zm-brand img{width:36px;height:36px}
+ .zm-brand strong{font-size:16px}
+ .zm-brand small{font-size:8px}
+ .zm-header-actions a{padding:6px 9px;font-size:11px}
+}
+@media(max-width:360px){
+ .zm-primary-nav a{font-size:10px;padding-inline:2px!important}
+ .zm-brand strong{font-size:14px}
+}
