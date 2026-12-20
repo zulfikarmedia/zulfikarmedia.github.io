@@ -22,6 +22,7 @@ main{max-width:1120px;margin:auto;padding:28px 16px 50px}
 .results-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 2px 9px}.results-head h2{font-size:19px;margin:0;color:var(--g2)}#count{font-size:13px;color:var(--muted)}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mosque{border:1px solid #e4e9e2;border-radius:13px;padding:13px;background:#fff;min-width:0}.mosque strong{display:block;color:var(--g2);font-size:15px;overflow-wrap:anywhere}.mosque small{display:block;color:var(--muted);margin:4px 0 9px;overflow-wrap:anywhere}.mosque a{display:inline-block;color:#17634a;font-size:13px;font-weight:700;text-decoration:none;margin-right:12px}
 .notice{margin-top:15px;padding:13px 15px;background:#f1f4ed;border:1px solid #e0e7dc;border-radius:12px;color:#56675d;font-size:12px}.notice a{color:#17634a;font-weight:700}
+.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:13px}.source-card{display:block;padding:13px 15px;border:1px solid #e2e8df;border-radius:12px;background:#fbfcf8;color:var(--ink);text-decoration:none}.source-card strong{display:block;color:var(--g2);font-size:14px}.source-card span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.source-card:hover{border-color:var(--gold)}.features{color:#5d6e64;font-size:12px;margin:0 0 8px;line-height:1.7}
 footer{text-align:center;color:#718078;font-size:12px;padding:18px}
 .leaflet-popup-content{font-family:Arial,sans-serif;line-height:1.6}
 @media(max-width:650px){main{padding:20px 12px 38px}.panel{padding:12px}.list{grid-template-columns:1fr}.actions .btn{flex:1 1 130px}header{padding:13px 15px}}
@@ -55,6 +56,7 @@ const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function setStatus(t){$("status").textContent=t}
 function label(tags){return tags.name||tags["name:am"]||tags["name:ar"]||tags["name:en"]||"ስም ያልተመዘገበ መስጂድ"}
 function coords(el){if(el.lat!=null&&el.lon!=null)return [el.lat,el.lon];if(el.center)return [el.center.lat,el.center.lon];return null}
+function features(t){const a=[];if(t.toilets==="yes")a.push("መፀዳጃ");if(t.parking==="yes"||t.parking==="surface"||t.parking==="street_side")a.push("ፓርኪንግ");if(t.wheelchair==="yes")a.push("ዊልቸር መዳረሻ");if(t["female:prayer"]==="yes"||t["prayer_room:women"]==="yes")a.push("የሴቶች መስገጃ");if(t.opening_hours)a.push("የመክፈቻ ሰዓት");return a}
 function links(lat,lon,id,type){const osm="https://www.openstreetmap.org/"+type+"/"+id;const dir="https://www.google.com/maps/dir/?api=1&destination="+lat+","+lon;return {osm,dir}}
 function render(elements){
  markers.clearLayers();$("results").innerHTML="";
@@ -63,10 +65,10 @@ function render(elements){
  items.sort((a,b)=>a.name.localeCompare(b.name,"am"));
  items.forEach(({el,p,t,name})=>{
   const url=links(p[0],p[1],el.id,el.type);
-  const popup="<strong>"+esc(name)+"</strong><br>"+esc(t["addr:city"]||t["addr:suburb"]||t["addr:street"]||"አድራሻ አልተመዘገበም")+"<br><a target='_blank' rel='noopener' href='"+url.dir+"'>አቅጣጫ ያግኙ</a>";
+  const popup="<strong>"+esc(name)+"</strong><br>"+esc(t["addr:city"]||t["addr:suburb"]||t["addr:street"]||"አድራሻ አልተመዘገበም")+"<br>"+esc(features(t).join(" • "))+"<br><a target='_blank' rel='noopener' href='"+url.dir+"'>አቅጣጫ ያግኙ</a>";
   L.marker(p).bindPopup(popup).addTo(markers);
   const card=document.createElement("article");card.className="mosque";
-  card.innerHTML="<strong>"+esc(name)+"</strong><small>"+esc([t["addr:city"],t["addr:suburb"],t["addr:street"]].filter(Boolean).join(" • ")||"ትክክለኛ የጎዳና አድራሻ አልተመዘገበም")+"</small><a href='"+url.dir+"' target='_blank' rel='noopener'>አቅጣጫ ↗</a><a href='"+url.osm+"' target='_blank' rel='noopener'>የመረጃ ምንጭ ↗</a>";
+  card.innerHTML="<strong>"+esc(name)+"</strong><small>"+esc([t["addr:city"],t["addr:suburb"],t["addr:street"]].filter(Boolean).join(" • ")||"ትክክለኛ የጎዳና አድራሻ አልተመዘገበም")+"</small><div class='features'>"+esc(features(t).join(" • ")||"የአገልግሎት ዝርዝር አልተመዘገበም")+"</div><a href='"+url.dir+"' target='_blank' rel='noopener'>አቅጣጫ ↗</a><a href='"+url.osm+"' target='_blank' rel='noopener'>የመረጃ ምንጭ ↗</a>";
   card.addEventListener("click",e=>{if(e.target.tagName==="A")return;map.setView(p,17);markers.eachLayer(m=>{if(m.getLatLng().lat===p[0]&&m.getLatLng().lng===p[1])m.openPopup()})});
   $("results").appendChild(card);
  });
@@ -88,7 +90,7 @@ async function query(q){
  }catch(e){setStatus("ፍለጋው አልተሳካም። የኢንተርኔት ግንኙነትን ይፈትሹና እንደገና ይሞክሩ።")}
  finally{busy=false;$("search").disabled=$("near").disabled=$("visible").disabled=false}
 }
-function around(lat,lon,radius){return '[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["building"="mosque"](around:'+radius+','+lat+','+lon+');nwr["place_of_worship"="mosque"](around:'+radius+','+lat+','+lon+'););out center tags;'}
+function around(lat,lon,radius){return '[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["amenity"="prayer_room"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["building"="mosque"](around:'+radius+','+lat+','+lon+'););out center tags;'}
 $("near").addEventListener("click",()=>{
  if(!navigator.geolocation){setStatus("ይህ መሣሪያ የአካባቢ መረጃን አይደግፍም።");return}
  setStatus("የአካባቢዎን ፈቃድ በመጠበቅ ላይ…");
@@ -101,7 +103,7 @@ $("search").addEventListener("click",async()=>{
  catch(e){setStatus("ቦታው አልተገኘም። ስሙን በሌላ አጻጻፍ ይሞክሩ።")}
 });
 $("place").addEventListener("keydown",e=>{if(e.key==="Enter")$("search").click()});
-$("visible").addEventListener("click",()=>{const b=map.getBounds(),s=b.getSouth(),w=b.getWest(),n=b.getNorth(),e=b.getEast();if(b.getNorthEast().distanceTo(b.getSouthWest())>180000){setStatus("እባክዎ በካርታው ላይ ወደ አካባቢው በቅርብ ያሳድጉ።");return}query('[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"]('+s+','+w+','+n+','+e+');nwr["building"="mosque"]('+s+','+w+','+n+','+e+');nwr["place_of_worship"="mosque"]('+s+','+w+','+n+','+e+'););out center tags;')});
+$("visible").addEventListener("click",()=>{const b=map.getBounds(),s=b.getSouth(),w=b.getWest(),n=b.getNorth(),e=b.getEast();if(b.getNorthEast().distanceTo(b.getSouthWest())>180000){setStatus("እባክዎ በካርታው ላይ ወደ አካባቢው በቅርብ ያሳድጉ።");return}query('[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"]('+s+','+w+','+n+','+e+');nwr["amenity"="prayer_room"]["religion"="muslim"]('+s+','+w+','+n+','+e+');nwr["building"="mosque"]('+s+','+w+','+n+','+e+'););out center tags;')});
 $("reset").addEventListener("click",()=>{map.setView([9.145,40.4897],6);markers.clearLayers();$("results").innerHTML="";$("count").textContent="0";setStatus("ኢትዮጵያ በካርታው ላይ ታይታለች። በአካባቢ ወይም በከተማ ይፈልጉ።")});
 })();
 </script>
