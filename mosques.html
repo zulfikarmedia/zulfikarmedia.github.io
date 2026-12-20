@@ -128,7 +128,7 @@ async function query(q){
   if(!data)throw last||new Error("API unavailable");
   render(data.elements||[]);await loadApprovedMosques();sortResultCards();
   const total=$("results").querySelectorAll(".mosque").length;
-  setStatus(total?total+" መስጂዶች ተገኝተዋል።"+(fromCache?" (የተቀመጠ መረጃ)":""):"በዚህ አካባቢ ውጤት አልተገኘም።");
+  setStatus(total?"የመስጂዶች ዝርዝር ተገኝቷል።"+(fromCache?" (የተቀመጠ መረጃ)":""):"በዚህ አካባቢ ውጤት አልተገኘም።");
  }catch(e){setStatus("ፍለጋው አልተሳካም። የኢንተርኔት ግንኙነትን ይፈትሹና እንደገና ይሞክሩ።")}
  finally{busy=false;$("near").disabled=false}
 }
