@@ -113,6 +113,21 @@ function loadMosqueSubmissions(){
      try{
       const latest=(await doc.ref.get()).data();
       if(!latest)throw new Error("የጥያቄው መረጃ አልተገኘም።");
+      const publicSnap=await db.collection("mosquesPublic").get();
+      const normalize=value=>String(value||"").toLocaleLowerCase().replace(/[\\u200b-\\u200f\\uFEFF]/g,"").replace(/[\\s\\-_.،,؛;:()\\[\\]{}]+/g,"").replace(/^(masjid|mosque|ማስጂድ|መስጂድ)/,"");
+      const distance=(aLat,aLon,bLat,bLon)=>{const rad=v=>v*Math.PI/180,R=6371000,dLat=rad(bLat-aLat),dLon=rad(bLon-aLon),x=Math.sin(dLat/2)**2+Math.cos(rad(aLat))*Math.cos(rad(bLat))*Math.sin(dLon/2)**2;return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));};
+      const matches=[];
+      publicSnap.forEach(existing=>{
+       if(existing.id===doc.id)return;
+       const p=existing.data(),lat=Number(p.lat),lon=Number(p.lon),newLat=Number(latest.lat),newLon=Number(latest.lon);
+       if(!Number.isFinite(lat)||!Number.isFinite(lon)||!Number.isFinite(newLat)||!Number.isFinite(newLon))return;
+       const meters=distance(newLat,newLon,lat,lon);
+       if(meters<=35||(normalize(latest.name)&&normalize(latest.name)===normalize(p.name)&&meters<=180))matches.push({name:p.name||"ስም የለም",region:p.region||"",city:p.city||"",meters:Math.round(meters)});
+      });
+      if(matches.length){
+       const detail=matches.slice(0,3).map(x=>"• "+x.name+" — "+[x.region,x.city].filter(Boolean).join(" / ")+" ("+x.meters+" ሜትር)").join("\\n");
+       if(!confirm("በአቅራቢያው ወይም በተመሳሳይ ስም የተመዘገበ መስጂድ ተገኝቷል፦\\n"+detail+"\\n\\nይህ ድግግሞሽ ሊሆን ይችላል። ለማንኛውም ማጽደቅ ይፈልጋሉ?")){approve.disabled=false;return;}
+      }
       await db.collection("mosquesPublic").doc(doc.id).set({name:latest.name,region:latest.region,city:latest.city,notes:latest.notes||"",lat:latest.lat,lon:latest.lon,createdAt:latest.createdAt||null,sourceSubmissionId:doc.id,verifiedAt:firebase.firestore.FieldValue.serverTimestamp()});
       await doc.ref.update({status:"approved",reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:auth.currentUser.uid,rejectionReason:firebase.firestore.FieldValue.delete()});
       loadMosqueSubmissions();
