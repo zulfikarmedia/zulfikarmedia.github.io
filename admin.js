@@ -20,7 +20,7 @@ const auth=firebase.auth(),db=firebase.firestore();
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
 let unsubscribeNews=null;
 function showLogin(message){loginPanel.classList.remove("hidden");dashboard.classList.add("hidden");if(message)loginStatus.textContent=message;}
-function showDashboard(){loginPanel.classList.add("hidden");dashboard.classList.remove("hidden");loginStatus.textContent="";loadNews();loadMediaAdmin();}
+function showDashboard(){loginPanel.classList.add("hidden");dashboard.classList.remove("hidden");loginStatus.textContent="";loadNews();loadMediaAdmin();loadMosqueSubmissions();}
 function isAdmin(user){return !!user&&user.uid===ADMIN_UID;}
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();const button=$("loginButton");button.disabled=true;loginStatus.textContent="በመግባት ላይ...";
@@ -77,6 +77,24 @@ function loadMediaAdmin(){
  const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="አጥፋ";del.onclick=async()=>{if(!isAdmin(auth.currentUser)||!confirm("ይህን መዝገብ ማጥፋት ይፈልጋሉ?"))return;try{await mediaCollection.doc(doc.id).delete();loadMediaAdmin();}catch(err){$("mediaStatus").textContent=err.message;}};
  row.append(edit,del);card.appendChild(row);list.appendChild(card);});
  }).catch(err=>{list.textContent="ሚዲያዎችን ማምጣት አልተቻለም። "+err.message;});
+}
+
+
+function loadMosqueSubmissions(){
+ const list=$("mosqueSubmissionList");if(!list)return;list.textContent="ጥያቄዎች እየተጫኑ ነው...";
+ db.collection("mosqueSubmissions").orderBy("createdAt","desc").get().then(snap=>{
+  list.replaceChildren();if(snap.empty){list.textContent="ገና የቀረበ የመስጂድ ጥያቄ የለም።";return}
+  snap.forEach(doc=>{
+   const d=doc.data(),card=document.createElement("article");card.className="news-item";
+   const h=safeText("h3","🕌 "+(d.name||"ስም የለም"));card.appendChild(h);
+   const p=safeText("p",[d.region,d.city,d.notes].filter(Boolean).join(" • "));card.appendChild(p);
+   const meta=safeText("div","ኮርዲኔት፦ "+d.lat+", "+d.lon+" | ሁኔታ፦ "+(d.status==="approved"?"ጸድቋል":"በመጠባበቅ ላይ")+(d.contact?" | ስልክ፦ "+d.contact:""));meta.className="news-meta";card.appendChild(meta);
+   const mapLink=document.createElement("a");mapLink.href="https://www.google.com/maps?q="+d.lat+","+d.lon;mapLink.target="_blank";mapLink.rel="noopener";mapLink.textContent="ቦታውን በካርታ ክፈት ↗";card.appendChild(mapLink);
+   const actions=document.createElement("div");actions.className="actions";
+   if(d.status!=="approved"){const approve=document.createElement("button");approve.type="button";approve.textContent="አጽድቅ";approve.addEventListener("click",async()=>{if(!isAdmin(auth.currentUser))return;approve.disabled=true;try{await doc.ref.update({status:"approved",reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:auth.currentUser.uid});loadMosqueSubmissions()}catch(err){alert("ማጽደቅ አልተቻለም፦ "+err.message);approve.disabled=false}});actions.appendChild(approve)}
+   const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="አጥፋ";del.addEventListener("click",async()=>{if(!isAdmin(auth.currentUser)||!confirm("ይህን የመስጂድ ጥያቄ ማጥፋት ይፈልጋሉ?"))return;try{await doc.ref.delete();loadMosqueSubmissions()}catch(err){alert("ማጥፋት አልተቻለም፦ "+err.message)}});actions.appendChild(del);card.appendChild(actions);list.appendChild(card);
+  });
+ }).catch(err=>{list.textContent="ጥያቄዎችን ማምጣት አልተቻለም። "+err.message});
 }
 
 function safeText(tag,value){const node=document.createElement(tag);node.textContent=value||"";return node;}
