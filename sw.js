@@ -1,4 +1,4 @@
-const CACHE_NAME="zulfikar-media-v197";
+const CACHE_NAME="zulfikar-media-v198";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -25,7 +25,8 @@ const APP_SHELL = [
   "./library.html",
   "./amharic-books.html",
   "./amharic-books-data.js",
-  "./islamhouse-media.html",\n  "./mosques.html",
+  "./islamhouse-media.html",
+  "./mosques.html",
   "./library-enhancements.js",
   "./book-reader.html",
   "./reader.html",
