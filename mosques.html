@@ -126,7 +126,7 @@ async function query(q){
   const n=render(data.elements||[]);await loadApprovedMosques();
   setStatus(n? n+" መስጂዶች ተገኝተዋል።"+(fromCache?" (የተቀመጠ መረጃ)":""):"ውጤት አልተገኘም፤ ሌላ ቦታ ይሞክሩ።");
  }catch(e){setStatus("ፍለጋው አልተሳካም። የኢንተርኔት ግንኙነትን ይፈትሹና እንደገና ይሞክሩ።")}
- finally{busy=false;$("search").disabled=$("near").disabled=$("visible").disabled=false}
+ finally{busy=false;$("near").disabled=false}
 }
 function around(lat,lon,radius){return '[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["amenity"="prayer_room"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["place_of_worship"="mosque"](around:'+radius+','+lat+','+lon+');nwr["building"="mosque"](around:'+radius+','+lat+','+lon+'););out center tags;'}
 $("near").addEventListener("click",()=>{
