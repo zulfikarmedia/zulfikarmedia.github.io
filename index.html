@@ -1205,7 +1205,13 @@ function toggleIslamicApps(){
   {match:/توفيق الصايغ|توفيق الصائغ|Tawfiq Al.?Saigh/i,url:'https://i0.wp.com/quran-uni.com/wp-content/uploads/tawfiq-alsaigh.jpg?fit=600%2C600&ssl=1',page:'https://quran-uni.com/radio/إذاعة-الشيخ-توفيق-الصايغ/?lang=en'},
   {match:/ناصر القطامي|Nasser Al.?Qatami/i,url:'https://cdn.prayer-now.com/qcloud/uploads/images/5754079087165440.jpg',page:'https://app.prayer-now.com/en/app/quran/nasser-al-qatami-muratalun/5963192723308544'},
   {match:/خالد الجليل|Khalid Al.?Jalil/i,url:'https://i1.sndcdn.com/artworks-nhsAyNHwj7xvmAVL-7USMEw-t1080x1080.jpg',page:'https://soundcloud.com/ahmed-safwat-334439201/mp3-1'},
-  {match:/عبدالله كامل|Abdullah Kamil/i,url:'https://www.aljazeera.net/wp-content/uploads/2023/04/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87-%D9%83%D8%A7%D9%85%D9%84-1682605110.jpg?quality=80&resize=1920%2C1280',page:'https://www.aljazeera.net/news/2023/4/27/اشتهر-بتلاوته-العذبة-ومواقفه-الطريفة-وفاة-القارئ-المصري-الشاب-عبد-الله-كامل'}
+  {match:/عبدالله كامل|Abdullah Kamil/i,url:'https://www.aljazeera.net/wp-content/uploads/2023/04/%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87-%D9%83%D8%A7%D9%85%D9%84-1682605110.jpg?quality=80&resize=1920%2C1280',page:'https://www.aljazeera.net/news/2023/4/27/اشتهر-بتلاوته-العذبة-ومواقفه-الطريفة-وفاة-القارئ-المصري-الشاب-عبد-الله-كامل'},
+  {match:/عبدالله بصفر|عبد الله بصفر|Abdullah Basfar/i,url:'https://media.way2quran.com/imgs/abdullah-basfar.jpg',page:'https://way2quran.com/fr/reciters/abdullah-basfar'},
+  {match:/صلاح بخاطر|صلاح بو خاطر|Salah Boukhatir|Salah Bukhatir/i,url:'https://media.way2quran.com/imgs/salah-boukhatir.jpg',page:'https://www.way2quran.com/fil/reciters/salah-boukhatir'},
+  {match:/بدر التركي|بدر التركي|Badr Al.?Turki/i,url:'https://media.way2quran.com/imgs/badr-al-turki.jpg',page:'https://www.way2quran.com/en/reciters/badr-al-turki'},
+  {match:/إبراهيم الأخضر|ابراهيم الاخضر|Ibrahim Al.?Akhdar/i,url:'https://storage.googleapis.com/way2quran_storage/imgs/ibrahim-al-akhdar.png',page:'https://way2quran.com/en/reciters/ibrahim-al-akhdar'},
+  {match:/محمد اللحيدان|محمد اللحيـدان|Muhammad Al.?Luhaidan/i,url:'https://quranx-app.ru/public/media/reciters/luhaidan.jpg',page:'https://quranx-app.ru/'},
+  {match:/حمد سنان|Hamad Sinan/i,url:'https://www.alraimedia.com/raimedia/uploads/images/2023/08/23/1518118.jpg',page:'https://www.alraimedia.com/article/1653790'}
  ];
  const makeDynamicPortrait=(latin,arabic)=>{
   const photo=photoSources.find(x=>x.match.test((arabic||'')+' '+(latin||'')));
