@@ -614,6 +614,21 @@ footer{border-top:1px solid #d9bd7c33}
 @media(max-width:390px){.zm-unified-search-control{gap:5px;padding-left:9px}.zm-unified-search-control input{font-size:12px}.zm-unified-search-control button{padding:10px 11px;font-size:12px}}
 </style>
 
+<style>
+/* Compact teachers' lessons directory shortcut */
+.teacher-directory-shortcut{width:min(94%,1120px);margin:18px auto 26px;padding:0 12px}
+.teacher-directory-shortcut a{display:flex;align-items:center;gap:16px;padding:17px 20px;border:1px solid #d9c58f;border-radius:17px;background:linear-gradient(105deg,#fffdf6 0%,#f4efdf 58%,#edf3ed 100%);box-shadow:0 7px 20px #102e270b;color:inherit;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.teacher-directory-shortcut a:hover{transform:translateY(-2px);border-color:#c7a85f;box-shadow:0 11px 25px #102e2714}
+.teacher-directory-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:14px;background:#174638;color:#e8d39d;font-size:25px}
+.teacher-directory-copy{min-width:0;flex:1;text-align:right}
+.teacher-directory-copy strong{display:block;color:#174638;font-size:18px;line-height:1.5}
+.teacher-directory-copy small{display:block;color:#68766e;font-size:13px;line-height:1.6}
+.teacher-directory-stats{display:flex;gap:11px;flex-wrap:wrap;margin-top:3px;color:#8a784d;font-size:11px;font-weight:700}
+.teacher-directory-cta{flex:0 0 auto;padding:9px 15px;border-radius:24px;background:#174638;color:#fff;font-size:13px;font-weight:800;white-space:nowrap}
+.teacher-directory-shortcut a:focus-visible{outline:3px solid #bd9853;outline-offset:4px}
+@media(max-width:600px){.teacher-directory-shortcut{width:100%;margin:10px auto 18px;padding:0 16px}.teacher-directory-shortcut a{gap:11px;padding:13px 12px;border-radius:14px}.teacher-directory-mark{width:42px;height:42px;flex-basis:42px;font-size:22px}.teacher-directory-copy strong{font-size:15px}.teacher-directory-copy small{font-size:11px}.teacher-directory-stats{gap:7px;font-size:10px}.teacher-directory-cta{padding:8px 10px;font-size:11px}}
+@media(max-width:390px){.teacher-directory-shortcut a{flex-wrap:wrap}.teacher-directory-copy{flex:1}.teacher-directory-cta{margin-right:53px}}
+</style>
 </head>
 
 <body>
@@ -893,6 +908,18 @@ function toggleIslamicApps(){
 <div class="card"><div class="symbol">🎓</div><h3>ኡሱሉል ፊቅህ</h3><p>የፊቅህ መርሆችና መሠረቶች</p><p class="category-arabic" lang="ar" dir="rtl">أصول الفقه</p><a href="teachers.html?subject=ኡሱሉል ፊቅህ">ደርሶችን ይመልከቱ ←</a></div>
 <div class="card"><div class="symbol">🌿</div><h3>ተርቢያና አዳብ</h3><p>የእስላማዊ አስተዳደግና ሥነ-ምግባር</p><p class="category-arabic" lang="ar" dir="rtl">التربية والآداب</p><a href="teachers.html?subject=ተርቢያ፣ አዳብና ስነ-ምግባር">ደርሶችን ይመልከቱ ←</a></div>
 </div>
+</section>
+
+<section class="teacher-directory-shortcut" aria-label="የመምህራን ደርሶች ማውጫ">
+ <a href="teachers.html">
+  <span class="teacher-directory-mark" aria-hidden="true">📚</span>
+  <span class="teacher-directory-copy">
+   <strong>የመምህራን ደርሶች ማውጫ</strong>
+   <small>ደርሶችን በመምህር፣ በኪታብና በትምህርት ዘርፍ ይፈልጉ</small>
+   <span class="teacher-directory-stats"><span>19 መምህራን</span><span>487 ደርሶች</span><span>409 የድምፅ ፋይሎች</span></span>
+  </span>
+  <span class="teacher-directory-cta">ይክፈቱ ←</span>
+ </a>
 </section>
 
 <section class="zm-news" id="latest-news" aria-labelledby="zm-news-title">
