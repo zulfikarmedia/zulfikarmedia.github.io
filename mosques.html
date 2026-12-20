@@ -18,14 +18,15 @@ main{max-width:1120px;margin:auto;padding:28px 16px 50px}
 .hero{text-align:center;margin:6px auto 22px}.hero h1{margin:0;color:var(--g2);font-size:clamp(25px,4vw,36px)}.hero p{margin:7px auto;color:var(--muted);max-width:720px}
 .panel{background:#fff;border:1px solid #e3e8df;border-radius:18px;padding:17px;box-shadow:0 8px 24px #102e270b}
 .searchrow{display:flex;gap:9px;flex-wrap:wrap}.searchrow input{flex:1 1 220px;min-width:0;padding:13px 14px;border:1px solid #d5ded6;border-radius:11px;font:inherit;font-size:15px}.btn{border:0;border-radius:11px;padding:12px 16px;background:var(--g2);color:#fff;font:700 14px Arial,sans-serif;cursor:pointer}.btn.gold{background:#ead6a3;color:#17382e}.btn:disabled{opacity:.55;cursor:wait}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.status{min-height:26px;color:var(--muted);font-size:13px;margin:10px 2px 0}.mapwrap{margin-top:10px;overflow:hidden;border:1px solid #dfe6df;border-radius:14px;max-width:760px;margin-left:auto;margin-right:auto}#map{height:220px;width:100%;background:#e9eee8}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.status{min-height:26px;color:var(--muted);font-size:13px;margin:10px 2px 0}.mapwrap{margin-top:10px;overflow:hidden;border:1px solid #dfe6df;border-radius:14px;max-width:760px;margin-left:auto;margin-right:auto}#map{height:210px;width:100%;background:#e9eee8;contain:layout paint}
 .results-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 2px 9px}.results-head h2{font-size:19px;margin:0;color:var(--g2)}#count{font-size:13px;color:var(--muted)}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mosque{border:1px solid #e4e9e2;border-radius:13px;padding:13px;background:#fff;min-width:0}.mosque strong{display:block;color:var(--g2);font-size:15px;overflow-wrap:anywhere}.mosque small{display:block;color:var(--muted);margin:4px 0 9px;overflow-wrap:anywhere}.mosque a{display:inline-block;color:#17634a;font-size:13px;font-weight:700;text-decoration:none;margin-right:12px}
+.distance-label{display:inline-block!important;width:max-content;color:#8b6a2c!important;background:#f7f0df;border:1px solid #eadbb8;border-radius:20px;padding:3px 9px;margin:0 0 8px!important;font-size:11px!important;font-weight:700}.empty-results{color:#68766e;font-size:13px;padding:8px 2px}
 .notice{margin-top:15px;padding:13px 15px;background:#f1f4ed;border:1px solid #e0e7dc;border-radius:12px;color:#56675d;font-size:12px}.notice a{color:#17634a;font-weight:700}.sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:13px}.source-card{display:block;padding:13px 15px;border:1px solid #e2e8df;border-radius:12px;background:#fbfcf8;color:var(--ink);text-decoration:none}.source-card strong{display:block;color:var(--g2);font-size:14px}.source-card span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.source-card:hover{border-color:var(--gold)}.features{color:#5d6e64;font-size:12px;margin:0 0 8px;line-height:1.7}
 .sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:13px}.source-card{display:block;padding:13px 15px;border:1px solid #e2e8df;border-radius:12px;background:#fbfcf8;color:var(--ink);text-decoration:none}.source-card strong{display:block;color:var(--g2);font-size:14px}.source-card span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.source-card:hover{border-color:var(--gold)}.features{color:#5d6e64;font-size:12px;margin:0 0 8px;line-height:1.7}
 footer{text-align:center;color:#718078;font-size:12px;padding:18px}
 .leaflet-popup-content{font-family:Arial,sans-serif;line-height:1.6}
-@media(max-width:650px){main{padding:20px 12px 38px}.panel{padding:12px}.list{grid-template-columns:1fr}.actions .btn{flex:1 1 130px}header{padding:13px 15px}}
+@media(max-width:650px){main{padding:16px 10px 30px}.hero{margin:2px auto 14px}.hero h1{font-size:25px}.hero p{font-size:13px}.panel{padding:10px;border-radius:15px}.list{grid-template-columns:1fr;gap:8px}.mosque{padding:11px}.actions .btn{width:100%;min-height:46px;font-size:15px}header{padding:11px 13px}.brand img{width:36px;height:36px}.mapwrap{margin-top:8px;border-radius:11px}#map{height:175px}.results-head{margin:14px 2px 7px}.notice{font-size:11px;padding:10px 11px}}
 </style>
 </head>
 <body>
@@ -55,7 +56,7 @@ if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 const db=firebase.firestore();
 const map=L.map("map",{scrollWheelZoom:false}).setView([9.145,40.4897],6);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).addTo(map);
-const markers=L.featureGroup().addTo(map),approvedMarkers=L.featureGroup().addTo(map);let busy=false;
+const markers=L.featureGroup().addTo(map),approvedMarkers=L.featureGroup().addTo(map);let busy=false,searchOrigin=null;
 const endpoints=["https://ethiopia.overpass.openplaceguide.org/api/interpreter","https://overpass-api.de/api/interpreter"];
 const queryCache=new Map(),CACHE_TTL=10*60*1000;
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -68,7 +69,7 @@ function render(elements){
  markers.clearLayers();$("results").innerHTML="";
  const seen=new Set(),items=[];
  elements.forEach(el=>{const p=coords(el);if(!p)return;const key=el.type+"/"+el.id;if(seen.has(key))return;seen.add(key);items.push({el,p,t:el.tags||{},name:label(el.tags||{})})});
- items.sort((a,b)=>a.name.localeCompare(b.name,"am"));
+ items.sort((a,b)=>searchOrigin?distanceMeters(searchOrigin.lat,searchOrigin.lon,a.p[0],a.p[1])-distanceMeters(searchOrigin.lat,searchOrigin.lon,b.p[0],b.p[1]):a.name.localeCompare(b.name,"am"));
  items.forEach(({el,p,t,name})=>{
   const url=links(p[0],p[1],el.id,el.type);
   const popup="<strong>"+esc(name)+"</strong><br>"+esc(t["addr:city"]||t["addr:suburb"]||t["addr:street"]||"አድራሻ አልተመዘገበም")+"<br>"+esc(features(t).join(" • "))+"<br><a target='_blank' rel='noopener' href='"+url.dir+"'>አቅጣጫ ያግኙ</a>";
@@ -77,28 +78,47 @@ function render(elements){
   card.dataset.lat=String(p[0]);card.dataset.lon=String(p[1]);card.dataset.normalizedName=normalizeMosqueName(name);
   card.innerHTML="<strong>"+esc(name)+"</strong><small>"+esc([t["addr:city"],t["addr:suburb"],t["addr:street"]].filter(Boolean).join(" • ")||"ትክክለኛ የጎዳና አድራሻ አልተመዘገበም")+"</small><div class='features'>OSM የህዝብ መረጃ — ገና በZULFIKAR MEDIA አልተረጋገጠም።</div><div class='features'>"+esc(features(t).join(" • ")||"የአገልግሎት ዝርዝር አልተመዘገበም")+"</div><a href='"+url.dir+"' target='_blank' rel='noopener'>አቅጣጫ ↗</a><a href='"+url.osm+"' target='_blank' rel='noopener'>ምንጭ / ማስተካከያ ↗</a>";
   card.addEventListener("click",e=>{if(e.target.tagName==="A")return;map.setView(p,17);markers.eachLayer(m=>{if(m.getLatLng().lat===p[0]&&m.getLatLng().lng===p[1])m.openPopup()})});
+  const distance=searchOrigin?distanceMeters(searchOrigin.lat,searchOrigin.lon,p[0],p[1]):null;
+  if(distance!==null){const dist=document.createElement("small");dist.className="distance-label";dist.textContent=formatDistance(distance);card.appendChild(dist)}
   $("results").appendChild(card);
  });
- $("count").textContent=items.length+" መስጂዶች";
- if(items.length) {const b=markers.getBounds();if(b.isValid())map.fitBounds(b.pad(.15),{maxZoom:15})}
- else $("results").innerHTML="<p style='color:#68766e'>በዚህ አካባቢ የተመዘገበ መስጂድ አልተገኘም። ሌላ አካባቢ ይሞክሩ።</p>";
+ if(!items.length)$("results").innerHTML="<p class='empty-results'>በዚህ አካባቢ የተመዘገበ መስጂድ አልተገኘም።</p>";
  return items.length;
+}
+function formatDistance(m){return m<1000?Math.round(m)+" ሜትር ርቀት":(m/1000).toFixed(1)+" ኪ.ሜ ርቀት"}
+function sortResultCards(){
+ const list=$("results"),cards=[...list.querySelectorAll(".mosque")];
+ cards.sort((a,b)=>{
+  if(!searchOrigin)return (a.querySelector("strong")?.textContent||"").localeCompare(b.querySelector("strong")?.textContent||"","am");
+  return distanceMeters(searchOrigin.lat,searchOrigin.lon,Number(a.dataset.lat),Number(a.dataset.lon))-distanceMeters(searchOrigin.lat,searchOrigin.lon,Number(b.dataset.lat),Number(b.dataset.lon));
+ });
+ cards.forEach(card=>{
+  const lat=Number(card.dataset.lat),lon=Number(card.dataset.lon);let badge=card.querySelector(".distance-label");
+  if(searchOrigin&&Number.isFinite(lat)&&Number.isFinite(lon)){if(!badge){badge=document.createElement("small");badge.className="distance-label";card.insertBefore(badge,card.querySelector("a"))}badge.textContent=formatDistance(distanceMeters(searchOrigin.lat,searchOrigin.lon,lat,lon))}
+  else if(badge)badge.remove();
+  list.appendChild(card);
+ });
+ const all=markers.getLayers().concat(approvedMarkers.getLayers());
+ if(all.length){const group=L.featureGroup(all),bounds=group.getBounds();if(bounds.isValid())map.fitBounds(bounds.pad(.12),{maxZoom:15})}
+ map.invalidateSize();
 }
 async function query(q){
  if(busy)return;busy=true;$("near").disabled=true;
  setStatus("መስጂዶችን በመፈለግ ላይ…");
  try{
   let data=null,last=null,fromCache=false;
-  const cached=queryCache.get(q),now=Date.now();
+  let cached=queryCache.get(q),now=Date.now();
+  if(!cached){try{const saved=JSON.parse(sessionStorage.getItem("zm-mosques-cache-v1")||"null");if(saved&&saved.q===q)cached=saved}catch(_){}}
   if(cached&&now-cached.time<CACHE_TTL){data=cached.data;fromCache=true}
   else{
    for(const endpoint of endpoints){
     try{
-     const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(q),signal:AbortSignal.timeout(45000)});
+     const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(q),signal:AbortSignal.timeout(25000)});
      if(!res.ok)throw new Error("HTTP "+res.status);
      data=await res.json();
      if(!data||!Array.isArray(data.elements))throw new Error("Invalid Overpass response");
-     queryCache.set(q,{data,time:Date.now()});
+     const cacheEntry={data,time:Date.now()};queryCache.set(q,cacheEntry);
+     try{const packed=JSON.stringify({q,...cacheEntry});if(packed.length<1500000)sessionStorage.setItem("zm-mosques-cache-v1",packed)}catch(_){}
      if(queryCache.size>25){const oldest=queryCache.keys().next().value;queryCache.delete(oldest)}
      break;
     }catch(e){last=e}
@@ -106,16 +126,17 @@ async function query(q){
    if(!data&&cached){data=cached.data;fromCache=true}
   }
   if(!data)throw last||new Error("API unavailable");
-  const n=render(data.elements||[]);await loadApprovedMosques();
-  setStatus(n? n+" መስጂዶች ተገኝተዋል።"+(fromCache?" (የተቀመጠ መረጃ)":""):"ውጤት አልተገኘም፤ ሌላ ቦታ ይሞክሩ።");
+  render(data.elements||[]);await loadApprovedMosques();sortResultCards();
+  const total=$("results").querySelectorAll(".mosque").length;
+  setStatus(total?total+" መስጂዶች ተገኝተዋል።"+(fromCache?" (የተቀመጠ መረጃ)":""):"በዚህ አካባቢ ውጤት አልተገኘም።");
  }catch(e){setStatus("ፍለጋው አልተሳካም። የኢንተርኔት ግንኙነትን ይፈትሹና እንደገና ይሞክሩ።")}
  finally{busy=false;$("near").disabled=false}
 }
-function around(lat,lon,radius){return '[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["amenity"="prayer_room"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["place_of_worship"="mosque"](around:'+radius+','+lat+','+lon+');nwr["building"="mosque"](around:'+radius+','+lat+','+lon+'););out center tags;'}
+function around(lat,lon,radius){return '[out:json][timeout:25];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["amenity"="place_of_worship"]["religion"="islam"](around:'+radius+','+lat+','+lon+');nwr["amenity"="prayer_room"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["amenity"="prayer_room"]["religion"="islam"](around:'+radius+','+lat+','+lon+');nwr["place_of_worship"="mosque"](around:'+radius+','+lat+','+lon+');nwr["building"="mosque"](around:'+radius+','+lat+','+lon+');nwr["building"="religious"]["religion"="muslim"](around:'+radius+','+lat+','+lon+'););out center tags;'}
 $("near").addEventListener("click",()=>{
  if(!navigator.geolocation){setStatus("ይህ መሣሪያ የአካባቢ መረጃን አይደግፍም።");return}
  setStatus("የአካባቢዎን ፈቃድ በመጠበቅ ላይ…");
- navigator.geolocation.getCurrentPosition(pos=>{const {latitude:lat,longitude:lon}=pos.coords;map.setView([lat,lon],14);query(around(lat,lon,12000))},()=>setStatus("የአካባቢ ፈቃድ አልተገኘም። የመሣሪያዎን Location ያብሩና እንደገና ይሞክሩ።"),{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+ navigator.geolocation.getCurrentPosition(pos=>{const {latitude:lat,longitude:lon}=pos.coords;searchOrigin={lat,lon};map.setView([lat,lon],14);query(around(lat,lon,12000))},()=>setStatus("የአካባቢ ፈቃድ አልተገኘም። የመሣሪያዎን Location ያብሩና እንደገና ይሞክሩ።"),{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
 });
 function normalizeMosqueName(value){
  return String(value||"").toLocaleLowerCase().replace(/[\u200b-\u200f\uFEFF]/g,"").replace(/[\s\-_.،,؛;:()\[\]{}]+/g,"").replace(/^(masjid|mosque|ማስጂድ|መስጂድ)/,"");
@@ -159,6 +180,8 @@ async function loadApprovedMosques(){
    const verified=document.createElement("div");verified.className="features";verified.textContent="✓ ZULFIKAR MEDIA ያረጋገጠው መረጃ"+(d.verifiedAt&&d.verifiedAt.toDate?" • "+d.verifiedAt.toDate().toLocaleDateString("am-ET"):"");card.appendChild(verified);
    const link=document.createElement("a");link.href="https://www.google.com/maps/dir/?api=1&destination="+lat+","+lon;link.target="_blank";link.rel="noopener";link.textContent="አቅጣጫ ↗";card.appendChild(link);
    card.addEventListener("click",e=>{if(e.target.tagName==="A")return;map.setView(p,17);approvedMarkers.eachLayer(marker=>{if(marker.getLatLng().lat===lat&&marker.getLatLng().lng===lon)marker.openPopup()})});
+   const distance=searchOrigin?distanceMeters(searchOrigin.lat,searchOrigin.lon,lat,lon):null;
+   if(distance!==null){const dist=document.createElement("small");dist.className="distance-label";dist.textContent=formatDistance(distance);card.appendChild(dist)}
    resultList.appendChild(card);
   });
  }catch(e){console.warn("Approved mosque records unavailable",e)}
