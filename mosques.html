@@ -214,6 +214,11 @@ $("mosqueSubmitForm").addEventListener("submit",async e=>{
  if(pickedPoint.lat<3||pickedPoint.lat>15||pickedPoint.lon<32||pickedPoint.lon>48){status.textContent="እባክዎ በኢትዮጵያ ውስጥ ያለ ቦታ ይምረጡ።";return}
  const name=$("newMosqueName").value.trim(),region=$("newMosqueRegion").value.trim(),city=$("newMosqueCity").value.trim();
  if(!name||!region||!city){status.textContent="እባክዎ አስፈላጊ መረጃዎችን ይሙሉ።";return}
+ try{
+  const approved=await db.collection("mosquesPublic").get(),possible=[];
+  approved.forEach(doc=>{const d=doc.data(),lat=Number(d.lat),lon=Number(d.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon))return;const meters=distanceMeters(pickedPoint.lat,pickedPoint.lon,lat,lon);if(meters<=35||(normalizeMosqueName(name)&&normalizeMosqueName(name)===normalizeMosqueName(d.name)&&meters<=180))possible.push({name:d.name||"መስጂድ",place:[d.region,d.city].filter(Boolean).join(" / "),meters:Math.round(meters)});});
+  if(possible.length&&!confirm("በዚህ አካባቢ ወይም በተመሳሳይ ስም የተመዘገበ መስጂድ አለ፦\\n"+possible.slice(0,3).map(x=>"• "+x.name+" — "+x.place+" ("+x.meters+" ሜትር)").join("\\n")+"\\n\\nአዲሱን መረጃ አሁንም መላክ ይፈልጋሉ?")){status.textContent="መላኩ ተሰርዟል።";return}
+ }catch(checkError){console.warn("Duplicate check unavailable",checkError)}
  button.disabled=true;status.textContent="መረጃውን በመላክ ላይ…";
  try{
   await db.collection("mosqueSubmissions").add({name,region,city,notes:$("newMosqueNotes").value.trim(),contact:$("newMosqueContact").value.trim(),lat:pickedPoint.lat,lon:pickedPoint.lon,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
