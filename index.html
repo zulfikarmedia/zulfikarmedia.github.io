@@ -1218,20 +1218,20 @@ function toggleIslamicApps(){
    'Yasser ad-Dussary'
   ];
   const norm=v=>(v||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
-  const wantedSet=new Set(wanted.map(norm));
+  const canonicalName=v=>norm(v).replace(/abdulwadood/g,'abdulwadud');
+  const wantedSet=new Set(wanted.map(canonicalName));
   try{
    const response=await fetch('https://quranicaudio.com/api/qaris',{headers:{Accept:'application/json'},cache:'force-cache'});
    if(!response.ok)throw new Error('QuranicAudio HTTP '+response.status);
    const data=await response.json();
    if(!Array.isArray(data))throw new Error('Invalid reciter catalogue');
    let added=0;
-   const known=new Set(Array.from(reciter.options).map(o=>norm(o.textContent.split('·')[0])));
+   const known=new Set(Array.from(reciter.options).map(o=>canonicalName(o.textContent.split('·')[0])));
    const apiSeen=new Set();
    data.forEach(person=>{
     if(!person||!person.id||!person.name||!person.relative_path||!String(person.file_formats||'').toLowerCase().includes('mp3'))return;
-    const nameKey=norm(person.name);
-    const aliases=[nameKey,norm(person.name.replace(/abdulwadood/gi,'abdulwadud'))];
-    if(!aliases.some(k=>wantedSet.has(k)))return;
+    const nameKey=canonicalName(person.name);
+    if(!wantedSet.has(nameKey))return;
     if(apiSeen.has(nameKey)||[...known].some(k=>k===nameKey||k.includes(nameKey)&&nameKey.length>8||nameKey.includes(k)&&k.length>8))return;
     apiSeen.add(nameKey);
     const value='quranicaudio|'+person.id;
