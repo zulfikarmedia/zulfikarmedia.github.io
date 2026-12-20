@@ -1657,14 +1657,7 @@ if ("serviceWorker" in navigator) {
    if(choice&&choice.outcome==="accepted")button.textContent="✓ መጫኑ ተጀምሯል";
    return;
   }
-  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  const isAndroid=/android/i.test(navigator.userAgent);
-  const msg=isIOS
-   ?"በSafari ውስጥ ይክፈቱ፤ Share ይጫኑና “Add to Home Screen” ይምረጡ።"
-   :isAndroid
-    ?"በChrome ውስጥ ይክፈቱ፤ ከላይ ⋮ ይጫኑና “Install app” ወይም “Add to Home screen” ይምረጡ።"
-    :"በChrome ወይም Safari ውስጥ ይክፈቱና ከBrowser ማውጫው “Install app” ወይም “Add to Home Screen” ይምረጡ።";
-  alert(msg);
+  window.location.href="install.html";
  });
 })();
 </script>
