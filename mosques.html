@@ -39,19 +39,40 @@ footer{text-align:center;color:#718078;font-size:12px;padding:18px}
 <div class="mapwrap"><div id="map" aria-label="የመስጂዶች ካርታ"></div></div>
 <div class="results-head"><h2>የተገኙ መስጂዶች</h2><span id="count">0</span></div>
 <div class="list" id="results"></div>
+
+<section class="panel" style="margin-top:16px" aria-labelledby="submitTitle">
+<h2 id="submitTitle" style="color:#174638;margin:0 0 6px">➕ የጎደለ መስጂድ ያሳውቁ</h2>
+<p style="color:#68766e;font-size:13px;margin:0 0 12px">የመስጂዱን ስምና ቦታ ያስገቡ። በካርታው ላይ ቦታውን መንካት ይችላሉ። መረጃው ከማረጋገጫ በኋላ ብቻ ይታያል።</p>
+<form id="mosqueSubmitForm">
+<label for="newMosqueName">የመስጂዱ ስም *</label><input id="newMosqueName" maxlength="120" required placeholder="የመስጂዱ ስም">
+<label for="newMosqueRegion">ክልል / ከተማ *</label><input id="newMosqueRegion" maxlength="100" required placeholder="ለምሳሌ፦ ኦሮሚያ">
+<label for="newMosqueCity">ዞን / ከተማ / አካባቢ *</label><input id="newMosqueCity" maxlength="120" required placeholder="ለምሳሌ፦ ቢሾፍቱ">
+<label for="newMosqueNotes">ተጨማሪ አድራሻ (ካለ)</label><textarea id="newMosqueNotes" maxlength="500" rows="3" style="width:100%;padding:12px;border:1px solid #d5ded6;border-radius:11px;font:inherit" placeholder="የአካባቢው መግለጫ..."></textarea>
+<label for="newMosqueContact">የስልክ ቁጥር (አማራጭ)</label><input id="newMosqueContact" type="tel" maxlength="30" placeholder="ካለ">
+<input id="mosqueWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px" aria-label="Website">
+<p id="mosqueCoords" class="status">የካርታውን ቦታ ይንኩ፤ የመስጂዱ ኮርዲኔት እዚህ ይታያል።</p>
+<div class="actions"><button class="btn" type="submit" id="mosqueSubmitButton">መረጃውን ላክ</button></div>
+<p id="mosqueSubmitStatus" class="status" role="status" aria-live="polite"></p>
+</form></section>
 <div class="sources"><a class="source-card" href="https://www.musalla.co/" target="_blank" rel="noopener"><strong>Musalla — የመስጂድ መረጃ ምሳሌ</strong><span>የውዱእ፣ የሴቶች መስገጃ፣ ፓርኪንግና ፎቶ ያሉ ዝርዝሮችን ይመልከቱ ↗</span></a><a class="source-card" href="https://play.google.com/store/apps/details?id=co.musalla.app" target="_blank" rel="noopener"><strong>Musalla Android አፕ</strong><span>የአፑን ተጨማሪ ባህሪያት ይመልከቱ ↗</span></a><a class="source-card" href="https://t.me/ContactMusalla" target="_blank" rel="noopener"><strong>ከMusalla ቡድን ጋር ይገናኙ</strong><span>የመረጃ ትብብር ወይም የዳታ ፈቃድ ለመጠየቅ ↗</span></a></div>
 <div class="notice">መረጃው ከOpenStreetMap የህዝብ መዝገብ ይመጣል። ሁሉም መስጂዶች ገና በካርታው ላይ ላይመዘገቡ ይችላሉ፤ ስለዚህ ዝርዝሩ ሙሉ መሆኑ አይረጋገጥም። የጎደለ ወይም የተሳሳተ ቦታ ለማሳወቅ <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">OpenStreetMap ላይ ማስተካከያ ያቅርቡ</a>። የካርታ መረጃ © OpenStreetMap contributors.</div>
 </section>
 </main>
 <footer>© 2026 ZULFIKAR MEDIA</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
+const firebaseConfig={apiKey:"AIzaSyANF3TF_GKq9oKvJNR8QfykMu2u5KN9yPo",authDomain:"zulfikar-media.firebaseapp.com",projectId:"zulfikar-media",storageBucket:"zulfikar-media.firebasestorage.app",messagingSenderId:"320163255690",appId:"1:320163255690:web:0c42c38f0a50076aa52473"};
+if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+const db=firebase.firestore();
+let pickedPoint=null;
 const map=L.map("map",{scrollWheelZoom:false}).setView([9.145,40.4897],6);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).addTo(map);
-const markers=L.featureGroup().addTo(map);let busy=false;
+const markers=L.featureGroup().addTo(map),approvedMarkers=L.featureGroup().addTo(map);let busy=false;
 const endpoints=["https://ethiopia.overpass.openplaceguide.org/api/interpreter","https://overpass-api.de/api/interpreter"];
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setStatus(t){$("status").textContent=t}
@@ -87,7 +108,7 @@ async function query(q){
    try{const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(q),signal:AbortSignal.timeout(45000)});if(!res.ok)throw new Error("HTTP "+res.status);data=await res.json();break}catch(e){last=e}
   }
   if(!data)throw last||new Error("API unavailable");
-  const n=render(data.elements||[]);setStatus(n? n+" መስጂዶች ተገኝተዋል።":"ውጤት አልተገኘም፤ ሌላ ቦታ ይሞክሩ።");
+  const n=render(data.elements||[]);await loadApprovedMosques();setStatus(n? n+" መስጂዶች ተገኝተዋል።":"ውጤት አልተገኘም፤ ሌላ ቦታ ይሞክሩ።");
  }catch(e){setStatus("ፍለጋው አልተሳካም። የኢንተርኔት ግንኙነትን ይፈትሹና እንደገና ይሞክሩ።")}
  finally{busy=false;$("search").disabled=$("near").disabled=$("visible").disabled=false}
 }
@@ -106,6 +127,45 @@ $("search").addEventListener("click",async()=>{
 $("place").addEventListener("keydown",e=>{if(e.key==="Enter")$("search").click()});
 $("visible").addEventListener("click",()=>{const b=map.getBounds(),s=b.getSouth(),w=b.getWest(),n=b.getNorth(),e=b.getEast();if(b.getNorthEast().distanceTo(b.getSouthWest())>180000){setStatus("እባክዎ በካርታው ላይ ወደ አካባቢው በቅርብ ያሳድጉ።");return}query('[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"]('+s+','+w+','+n+','+e+');nwr["amenity"="prayer_room"]["religion"="muslim"]('+s+','+w+','+n+','+e+');nwr["place_of_worship"="mosque"]('+s+','+w+','+n+','+e+');nwr["building"="mosque"]('+s+','+w+','+n+','+e+'););out center tags;')});
 $("reset").addEventListener("click",()=>{map.setView([9.145,40.4897],6);markers.clearLayers();$("results").innerHTML="";$("count").textContent="0";setStatus("ኢትዮጵያ በካርታው ላይ ታይታለች። በአካባቢ ወይም በከተማ ይፈልጉ።")});
+
+
+async function loadApprovedMosques(){
+ try{
+  const snap=await db.collection("mosqueSubmissions").where("status","==","approved").get();
+  snap.forEach(doc=>{
+   const d=doc.data(),p=[Number(d.lat),Number(d.lon)];if(!Number.isFinite(p[0])||!Number.isFinite(p[1]))return;
+   const title=esc(d.name||"መስጂድ"),place=esc([d.region,d.city,d.notes].filter(Boolean).join(" • "));
+   L.marker(p).bindPopup("<strong>"+title+"</strong><br>"+place+"<br><small>ZULFIKAR MEDIA የተረጋገጠ መረጃ</small><br><a target='_blank' rel='noopener' href='https://www.google.com/maps/dir/?api=1&destination="+p[0]+","+p[1]+"'>አቅጣጫ ያግኙ</a>").addTo(approvedMarkers);
+   const card=document.createElement("article");card.className="mosque";
+   const strong=document.createElement("strong");strong.textContent=d.name||"መስጂድ";card.appendChild(strong);
+   const small=document.createElement("small");small.textContent=[d.region,d.city,d.notes].filter(Boolean).join(" • ");card.appendChild(small);
+   const link=document.createElement("a");link.href="https://www.google.com/maps/dir/?api=1&destination="+p[0]+","+p[1];link.target="_blank";link.rel="noopener";link.textContent="አቅጣጫ ↗";card.appendChild(link);
+   card.addEventListener("click",e=>{if(e.target.tagName==="A")return;map.setView(p,17);approvedMarkers.eachLayer(marker=>{if(marker.getLatLng().lat===p[0]&&marker.getLatLng().lng===p[1])marker.openPopup()})});
+   $("results").appendChild(card);
+  });
+  const total=Number(($("count").textContent.match(/\d+/)||[0])[0])+snap.size;
+  $("count").textContent=total+" መስጂዶች";
+ }catch(e){console.warn("Approved mosque records unavailable",e)}
+}
+map.on("click",e=>{
+ pickedPoint={lat:Number(e.latlng.lat.toFixed(6)),lon:Number(e.latlng.lng.toFixed(6))};
+ $("mosqueCoords").textContent="የተመረጠ ቦታ፦ "+pickedPoint.lat+", "+pickedPoint.lon;
+});
+$("mosqueSubmitForm").addEventListener("submit",async e=>{
+ e.preventDefault();const status=$("mosqueSubmitStatus"),button=$("mosqueSubmitButton");
+ if($("mosqueWebsite").value){status.textContent="ጥያቄው አልተቀበለም።";return}
+ if(!pickedPoint){status.textContent="እባክዎ በካርታው ላይ የመስጂዱን ቦታ ይንኩ።";return}
+ const name=$("newMosqueName").value.trim(),region=$("newMosqueRegion").value.trim(),city=$("newMosqueCity").value.trim();
+ if(!name||!region||!city){status.textContent="እባክዎ አስፈላጊ መረጃዎችን ይሙሉ።";return}
+ button.disabled=true;status.textContent="መረጃውን በመላክ ላይ…";
+ try{
+  await db.collection("mosqueSubmissions").add({name,region,city,notes:$("newMosqueNotes").value.trim(),contact:$("newMosqueContact").value.trim(),lat:pickedPoint.lat,lon:pickedPoint.lon,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  $("mosqueSubmitForm").reset();pickedPoint=null;$("mosqueCoords").textContent="የካርታውን ቦታ ይንኩ፤ የመስጂዱ ኮርዲኔት እዚህ ይታያል።";
+  status.textContent="መረጃው ተልኳል። ከማረጋገጫ በኋላ በካርታው ላይ ይታያል።";
+ }catch(err){status.textContent="መላክ አልተቻለም። እባክዎ ኢንተርኔትዎን ፈትሸው እንደገና ይሞክሩ።";console.error(err)}
+ finally{button.disabled=false}
+});
+
 })();
 </script>
 </body>
