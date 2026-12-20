@@ -1204,7 +1204,7 @@ function toggleIslamicApps(){
   const photo=photoSources.find(x=>x.match.test((arabic||'')+' '+(latin||'')));
   if(photo){
    const img=document.createElement('img');img.className='qari-card-photo';img.loading='lazy';img.decoding='async';img.alt='የ'+(latin||arabic||'ቃሪ')+' ፎቶ';img.referrerPolicy='no-referrer';
-   img.src=photo.url||('https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/'+encodeURIComponent(photo.file)+'&width=240');
+   img.dataset.source=photo.page||'';img.src=photo.url||('https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/'+encodeURIComponent(photo.file)+'&width=240');
    img.onerror=()=>{const placeholder=document.createElement('span');placeholder.className='qari-card-photo qari-card-placeholder';placeholder.textContent='۞';img.replaceWith(placeholder);};
    return img;
   }
@@ -1311,11 +1311,11 @@ function toggleIslamicApps(){
     mp3QuranBases.set(value,item.base.endsWith('/')?item.base:item.base+'/');
     const button=document.createElement('button');button.type='button';button.className='qari-card';
     button.dataset.qari=value;button.setAttribute('aria-pressed','false');
-    button.appendChild(makeDynamicPortrait(item.latin,item.arabic));
+    const portrait=makeDynamicPortrait(item.latin,item.arabic);button.appendChild(portrait);
     const copy=document.createElement('span');copy.className='qari-card-copy';
     const title=document.createElement('span');title.className='qari-card-name';title.textContent=item.latin;copy.appendChild(title);
     const arabic=document.createElement('span');arabic.className='qari-card-ar';arabic.textContent=item.arabic||'قارئ القرآن';copy.appendChild(arabic);
-    const credit=document.createElement('span');credit.className='qari-card-credit';credit.textContent='MP3Quran';copy.appendChild(credit);button.appendChild(copy);
+    const credit=document.createElement('span');credit.className='qari-card-credit';credit.textContent='MP3Quran';copy.appendChild(credit);if(portrait.dataset.source){const source=document.createElement('a');source.className='qari-card-credit';source.href=portrait.dataset.source;source.target='_blank';source.rel='noopener noreferrer';source.textContent='የፎቶ ምንጭ';source.addEventListener('click',event=>event.stopPropagation());copy.appendChild(source);}button.appendChild(copy);
     const rank=document.createElement('span');rank.className='qari-card-rank';rank.textContent=String(ordered.length+added+1).padStart(2,'0');button.appendChild(rank);
     button.addEventListener('click',()=>{
      if(panel)gallery.insertBefore(panel,button.nextSibling);
@@ -1382,11 +1382,11 @@ function toggleIslamicApps(){
     const base='https://download.quranicaudio.com/quran/'+person.relative_path.replace(/^\/+|\/+$/g,'')+'/';
     quranicAudioBases.set(value,base);
     const button=document.createElement('button');button.type='button';button.className='qari-card';button.dataset.qari=value;button.setAttribute('aria-pressed','false');
-    button.appendChild(makeDynamicPortrait(person.name,person.arabic_name));
+    const portrait=makeDynamicPortrait(person.name,person.arabic_name);button.appendChild(portrait);
     const copy=document.createElement('span');copy.className='qari-card-copy';
     const title=document.createElement('span');title.className='qari-card-name';title.textContent=person.name;copy.appendChild(title);
     if(person.arabic_name){const arabic=document.createElement('span');arabic.className='qari-card-ar';arabic.textContent=person.arabic_name;copy.appendChild(arabic);}
-    const credit=document.createElement('span');credit.className='qari-card-credit';credit.textContent='QuranicAudio';copy.appendChild(credit);button.appendChild(copy);
+    const credit=document.createElement('span');credit.className='qari-card-credit';credit.textContent='QuranicAudio';copy.appendChild(credit);if(portrait.dataset.source){const source=document.createElement('a');source.className='qari-card-credit';source.href=portrait.dataset.source;source.target='_blank';source.rel='noopener noreferrer';source.textContent='የፎቶ ምንጭ';source.addEventListener('click',event=>event.stopPropagation());copy.appendChild(source);}button.appendChild(copy);
     const rank=document.createElement('span');rank.className='qari-card-rank';rank.textContent=String(gallery.querySelectorAll('.qari-card').length+1).padStart(2,'0');button.appendChild(rank);
     button.addEventListener('click',()=>{if(panel)gallery.insertBefore(panel,button.nextSibling);reciter.value=value;reciter.dispatchEvent(new Event('change'));gallery.querySelectorAll('.qari-card').forEach(card=>card.setAttribute('aria-pressed',String(card===button)));});
     gallery.appendChild(button);known.add(nameKey);added++;
