@@ -5,14 +5,41 @@ service cloud.firestore {
       return request.auth != null
         && request.auth.uid == 'vWmEUfQQXvaITG07Xp7XCIkcdia2';
     }
-
-    // Public read access for published news; only the fixed admin may write.
     match /news001/{documentId} {
       allow read: if true;
       allow write: if isAdmin();
     }
-
-    // Deny access to every collection not explicitly allowed above.
+    match /mosqueSubmissions/{documentId} {
+      allow read: if isAdmin() || resource.data.status == 'approved';
+      allow create: if request.resource.data.keys().hasOnly([
+          'name','region','city','notes','contact','lat','lon','status','createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'name','region','city','notes','contact','lat','lon','status','createdAt'
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 120
+        && request.resource.data.region is string
+        && request.resource.data.region.size() >= 2
+        && request.resource.data.region.size() <= 100
+        && request.resource.data.city is string
+        && request.resource.data.city.size() >= 2
+        && request.resource.data.city.size() <= 120
+        && request.resource.data.notes is string
+        && request.resource.data.notes.size() <= 500
+        && request.resource.data.contact is string
+        && request.resource.data.contact.size() <= 30
+        && request.resource.data.lat is number
+        && request.resource.data.lat >= 3
+        && request.resource.data.lat <= 15
+        && request.resource.data.lon is number
+        && request.resource.data.lon >= 32
+        && request.resource.data.lon <= 48
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
     match /{document=**} {
       allow read, write: if false;
     }
