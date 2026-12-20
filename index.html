@@ -680,6 +680,38 @@ footer{border-top:1px solid #d9bd7c33}
 @media(max-width:480px){.beginner-journey{padding:34px 4%}.beginner-journey-panel{padding:24px 17px;border-radius:20px}.beginner-journey-panel:before{inset:7px;border-radius:14px}.beginner-journey-copy h2{font-size:25px;line-height:1.6}.beginner-journey-copy>p{font-size:13px;line-height:1.95}.beginner-journey-points{grid-template-columns:1fr;gap:8px}.beginner-journey-points span{font-size:12px}.beginner-journey-actions{align-items:stretch;flex-direction:column;gap:13px}.beginner-journey-cta{width:100%}.beginner-journey-secondary{text-align:center}.beginner-journey-note{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.beginner-journey-cta{transition:none}}
 </style>
+<style id="app-install-feature-design">
+.app-install-feature{position:relative;z-index:3;width:min(1160px,calc(100% - 34px));margin:25px auto 36px;padding:0}
+.app-install-feature-inner{position:relative;isolation:isolate;display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:27px;overflow:hidden;padding:clamp(23px,4vw,39px);border:1px solid #c9aa69;border-radius:23px;background:radial-gradient(circle at 88% 10%,#ffffff18 0 2px,transparent 3px),linear-gradient(112deg,#09271f 0%,#174638 58%,#0c3026 100%);box-shadow:0 16px 40px #102e2724;color:#fff}
+.app-install-feature-inner:before{content:"";position:absolute;inset:8px;border:1px solid #e4ce9638;border-radius:17px;pointer-events:none;z-index:-1}
+.app-install-feature-inner:after{content:"";position:absolute;width:290px;height:290px;right:-120px;top:-180px;border:1px solid #e1c88938;border-radius:50%;box-shadow:0 0 0 18px #e1c8890a,0 0 0 40px #e1c88908;pointer-events:none;z-index:-1}
+.app-install-feature-icon{position:relative;display:grid;place-items:center;width:104px;height:104px;border:1px solid #e7cf93;border-radius:28px;background:linear-gradient(145deg,#fff5d8,#d9bd7c);box-shadow:0 9px 25px #061b164d;animation:appIconFloat 3.2s ease-in-out infinite}
+.app-install-feature-icon img{width:76px;height:76px;object-fit:cover;border-radius:19px}
+.app-install-ring{position:absolute;inset:-9px;border:1px solid #e8d19b8c;border-radius:34px;animation:appRingPulse 2.4s ease-out infinite}
+.app-install-feature-copy{position:relative;z-index:1;min-width:0}
+.app-install-eyebrow{display:inline-flex;align-items:center;gap:9px;margin-bottom:8px;color:#e9d39f;font-size:10px;font-weight:900;letter-spacing:1.5px}
+.app-install-live-dot{width:8px;height:8px;border-radius:50%;background:#e9d39f;box-shadow:0 0 0 5px #e9d39f20;animation:appDotPulse 1.8s ease-in-out infinite}
+.app-install-feature-copy h2{margin:0 0 7px;color:#fff0c9;font-size:clamp(21px,3.2vw,30px);line-height:1.5;font-weight:900}
+.app-install-feature-copy p{max-width:760px;margin:0;color:#e1eae3;font-size:13px;line-height:1.9}
+.app-install-benefits{display:flex;flex-wrap:wrap;gap:8px 17px;margin:13px 0 17px}
+.app-install-benefits span{color:#f2e6c8;font-size:11px;font-weight:700}
+.app-install-feature-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.app-install-feature-actions button{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px 21px;border:1px solid #f2d99e;border-radius:12px;background:linear-gradient(110deg,#f0d99f,#c7a35e);color:#15382c;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 7px 19px #031a144d;animation:appButtonGlow 2.4s ease-in-out infinite;transition:transform .2s,filter .2s}
+.app-install-feature-actions button:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.app-install-feature-actions button:disabled{opacity:.8;cursor:default;animation:none}
+.app-install-feature-actions a{color:#f0d99f;text-decoration:none;font-size:12px;font-weight:800}
+.app-install-feature-actions a:hover{text-decoration:underline}
+.app-install-feature-spark{position:absolute;color:#e8d09a;pointer-events:none}
+.spark-one{right:8%;bottom:15%;font-size:22px;animation:appSpark 3s ease-in-out infinite}
+.spark-two{right:4%;top:22%;font-size:17px;animation:appSpark 2.3s ease-in-out infinite reverse}
+@keyframes appIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes appRingPulse{0%{transform:scale(.92);opacity:.85}100%{transform:scale(1.18);opacity:0}}
+@keyframes appDotPulse{0%,100%{box-shadow:0 0 0 4px #e9d39f18}50%{box-shadow:0 0 0 8px #e9d39f28}}
+@keyframes appButtonGlow{0%,100%{box-shadow:0 7px 19px #031a144d,0 0 0 0 #e9d39f20}50%{box-shadow:0 9px 24px #031a1466,0 0 0 5px #e9d39f16}}
+@keyframes appSpark{0%,100%{transform:translateY(0) rotate(0);opacity:.55}50%{transform:translateY(-8px) rotate(20deg);opacity:1}}
+@media(max-width:620px){.app-install-feature{width:calc(100% - 22px);margin:17px auto 25px}.app-install-feature-inner{grid-template-columns:1fr;gap:16px;padding:23px 18px;border-radius:19px}.app-install-feature-icon{width:79px;height:79px;border-radius:22px;margin:0 auto 2px}.app-install-feature-icon img{width:59px;height:59px;border-radius:15px}.app-install-ring{inset:-7px;border-radius:28px}.app-install-feature-copy{text-align:center}.app-install-eyebrow{justify-content:center;font-size:9px}.app-install-feature-copy h2{font-size:22px;line-height:1.55}.app-install-feature-copy p{font-size:12px;line-height:1.9}.app-install-benefits{justify-content:center;gap:7px 12px}.app-install-benefits span{font-size:10px}.app-install-feature-actions{justify-content:center;flex-direction:column;gap:12px}.app-install-feature-actions button{width:100%;min-height:49px}.spark-one{right:9%;bottom:8%}.spark-two{right:7%;top:8%}}
+@media(prefers-reduced-motion:reduce){.app-install-feature-icon,.app-install-ring,.app-install-live-dot,.app-install-feature-actions button,.app-install-feature-spark{animation:none!important;transition:none!important}}
+</style>
 </head>
 
 <body>
@@ -725,6 +757,20 @@ footer{border-top:1px solid #d9bd7c33}
 </div>
 
 </section>
+<section class="app-install-feature" id="app-install" aria-labelledby="app-install-title">
+ <div class="app-install-feature-inner">
+  <div class="app-install-feature-icon"><span class="app-install-ring"></span><img src="zulfikar-logo-128.jpg?v=4" alt="ZULFIKAR MEDIA" width="76" height="76"></div>
+  <div class="app-install-feature-copy">
+   <span class="app-install-eyebrow"><span class="app-install-live-dot"></span> ZULFIKAR MEDIA · MOBILE APP</span>
+   <h2 id="app-install-title">ZULFIKAR MEDIAን በስልክዎ ላይ ይጫኑ</h2>
+   <p>የሚወዷቸውን ደርሶች፣ ቁርአንና የእውቀት ሀብቶች በቀላሉ ለመድረስ ድረገጹን እንደ አፕ ይጠቀሙ። በሆም ስክሪንዎ ላይ ያክሉት።</p>
+   <div class="app-install-benefits"><span>✓ ፈጣን መዳረሻ</span><span>✓ ሙሉ ስክሪን አጠቃቀም</span><span>✓ በአንድ ንክኪ መክፈት</span></div>
+   <div class="app-install-feature-actions"><button type="button" id="appInstallButton">⬇ አፑን አሁኑኑ ይጫኑ</button><a href="install.html">የመጫኛ መመሪያ ↗</a></div>
+  </div>
+  <span class="app-install-feature-spark spark-one">✦</span><span class="app-install-feature-spark spark-two">✧</span>
+ </div>
+</section>
+
 
 <section class="zm-unified-search" id="unified-search" aria-labelledby="zmUnifiedSearchTitle">
  <div class="zm-unified-search-inner">
@@ -741,11 +787,6 @@ footer{border-top:1px solid #d9bd7c33}
   </form>
  </div>
 </section>
-
-<div class="app-install-bar" role="region" aria-label="ZULFIKAR MEDIA አፕ መጫኛ">
- <img class="app-install-logo" src="zulfikar-logo-128.jpg?v=4" alt="ZULFIKAR MEDIA ሎጎ" width="48" height="48">
- <a href="install.html">⬇️ አፑን ይጫኑ</a>
-</div>
 
 <section class="dua-home-feature" id="dua-home-feature" aria-labelledby="duaHomeTitle">
  <div class="dua-home-inner">
@@ -1587,41 +1628,33 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-<aside id="appInstallBanner" class="app-install-banner" hidden aria-label="ZULFIKAR MEDIA አፕ መጫኛ">
-  <img src="zulfikar-logo-128.jpg?v=3" alt="" width="48" height="48">
-  <div class="app-install-copy"><strong>ZULFIKAR MEDIA አፕ ይጫኑ</strong><span>ደርሶችን በስልክዎ ላይ በቀጥታ ይክፈቱ።</span></div>
-  <button type="button" id="appInstallButton">አፕ ጫን</button>
-  <button type="button" id="appInstallClose" class="app-install-close" aria-label="ዝጋ">×</button>
-</aside>
 <script>
 (function(){
- const banner=document.getElementById("appInstallBanner");
- const installButton=document.getElementById("appInstallButton");
- const closeButton=document.getElementById("appInstallClose");
- if(!banner||!installButton||!closeButton)return;
+ const button=document.getElementById("appInstallButton");
+ if(!button)return;
  let installPrompt=null;
- const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
- if(isStandalone)return;
- const dismissedAt=Number(localStorage.getItem("zmInstallDismissedAt")||0);
- const show=()=>{if(Date.now()-dismissedAt>7*24*60*60*1000)banner.hidden=false;};
+ const standalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+ if(standalone()){
+  button.textContent="✓ አፑ ተጭኗል";
+  button.disabled=true;
+  return;
+ }
  window.addEventListener("beforeinstallprompt",event=>{
   event.preventDefault();
   installPrompt=event;
-  installButton.textContent="አፕ ጫን";
-  show();
+  button.textContent="⬇ አፑን አሁኑኑ ይጫኑ";
  });
  window.addEventListener("appinstalled",()=>{
-  banner.hidden=true;
   installPrompt=null;
-  localStorage.removeItem("zmInstallDismissedAt");
+  button.textContent="✓ አፑ ተጭኗል";
+  button.disabled=true;
  });
- window.addEventListener("load",()=>setTimeout(show,1800));
- installButton.addEventListener("click",async()=>{
+ button.addEventListener("click",async()=>{
   if(installPrompt){
    installPrompt.prompt();
-   await installPrompt.userChoice;
+   const choice=await installPrompt.userChoice;
    installPrompt=null;
-   banner.hidden=true;
+   if(choice&&choice.outcome==="accepted")button.textContent="✓ መጫኑ ተጀምሯል";
    return;
   }
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1630,12 +1663,8 @@ if ("serviceWorker" in navigator) {
    ?"በSafari ውስጥ ይክፈቱ፤ Share ይጫኑና “Add to Home Screen” ይምረጡ።"
    :isAndroid
     ?"በChrome ውስጥ ይክፈቱ፤ ከላይ ⋮ ይጫኑና “Install app” ወይም “Add to Home screen” ይምረጡ።"
-    :"በስልክዎ Chrome ወይም Safari ውስጥ ይክፈቱና ከBrowser ማውጫው “Install app” ወይም “Add to Home Screen” ይምረጡ።";
+    :"በChrome ወይም Safari ውስጥ ይክፈቱና ከBrowser ማውጫው “Install app” ወይም “Add to Home Screen” ይምረጡ።";
   alert(msg);
- });
- closeButton.addEventListener("click",()=>{
-  banner.hidden=true;
-  localStorage.setItem("zmInstallDismissedAt",String(Date.now()));
  });
 })();
 </script>
