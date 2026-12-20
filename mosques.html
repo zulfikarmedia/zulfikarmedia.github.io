@@ -91,7 +91,7 @@ async function query(q){
  }catch(e){setStatus("ፍለጋው አልተሳካም። የኢንተርኔት ግንኙነትን ይፈትሹና እንደገና ይሞክሩ።")}
  finally{busy=false;$("search").disabled=$("near").disabled=$("visible").disabled=false}
 }
-function around(lat,lon,radius){return '[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["amenity"="prayer_room"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["building"="mosque"](around:'+radius+','+lat+','+lon+'););out center tags;'}
+function around(lat,lon,radius){return '[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["amenity"="prayer_room"]["religion"="muslim"](around:'+radius+','+lat+','+lon+');nwr["place_of_worship"="mosque"](around:'+radius+','+lat+','+lon+');nwr["building"="mosque"](around:'+radius+','+lat+','+lon+'););out center tags;'}
 $("near").addEventListener("click",()=>{
  if(!navigator.geolocation){setStatus("ይህ መሣሪያ የአካባቢ መረጃን አይደግፍም።");return}
  setStatus("የአካባቢዎን ፈቃድ በመጠበቅ ላይ…");
@@ -104,7 +104,7 @@ $("search").addEventListener("click",async()=>{
  catch(e){setStatus("ቦታው አልተገኘም። ስሙን በሌላ አጻጻፍ ይሞክሩ።")}
 });
 $("place").addEventListener("keydown",e=>{if(e.key==="Enter")$("search").click()});
-$("visible").addEventListener("click",()=>{const b=map.getBounds(),s=b.getSouth(),w=b.getWest(),n=b.getNorth(),e=b.getEast();if(b.getNorthEast().distanceTo(b.getSouthWest())>180000){setStatus("እባክዎ በካርታው ላይ ወደ አካባቢው በቅርብ ያሳድጉ።");return}query('[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"]('+s+','+w+','+n+','+e+');nwr["amenity"="prayer_room"]["religion"="muslim"]('+s+','+w+','+n+','+e+');nwr["building"="mosque"]('+s+','+w+','+n+','+e+'););out center tags;')});
+$("visible").addEventListener("click",()=>{const b=map.getBounds(),s=b.getSouth(),w=b.getWest(),n=b.getNorth(),e=b.getEast();if(b.getNorthEast().distanceTo(b.getSouthWest())>180000){setStatus("እባክዎ በካርታው ላይ ወደ አካባቢው በቅርብ ያሳድጉ።");return}query('[out:json][timeout:35];(nwr["amenity"="place_of_worship"]["religion"="muslim"]('+s+','+w+','+n+','+e+');nwr["amenity"="prayer_room"]["religion"="muslim"]('+s+','+w+','+n+','+e+');nwr["place_of_worship"="mosque"]('+s+','+w+','+n+','+e+');nwr["building"="mosque"]('+s+','+w+','+n+','+e+'););out center tags;')});
 $("reset").addEventListener("click",()=>{map.setView([9.145,40.4897],6);markers.clearLayers();$("results").innerHTML="";$("count").textContent="0";setStatus("ኢትዮጵያ በካርታው ላይ ታይታለች። በአካባቢ ወይም በከተማ ይፈልጉ።")});
 })();
 </script>
