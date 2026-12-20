@@ -1247,7 +1247,7 @@ function toggleIslamicApps(){
     const credit=document.createElement('span');credit.className='qari-card-credit';credit.textContent='QuranicAudio';copy.appendChild(credit);button.appendChild(copy);
     const rank=document.createElement('span');rank.className='qari-card-rank';rank.textContent=String(gallery.querySelectorAll('.qari-card').length+1).padStart(2,'0');button.appendChild(rank);
     button.addEventListener('click',()=>{if(panel)gallery.insertBefore(panel,button.nextSibling);reciter.value=value;reciter.dispatchEvent(new Event('change'));gallery.querySelectorAll('.qari-card').forEach(card=>card.setAttribute('aria-pressed',String(card===button)));});
-    gallery.appendChild(button);known.add(nameKey);existing.push(norm(person.name+' '+(person.arabic_name||'')+' '+value));added++;
+    gallery.appendChild(button);known.add(nameKey);added++;
    });
    updateGalleryCount();
    if(added)console.info(added+' requested QuranicAudio reciters added to the homepage.');
