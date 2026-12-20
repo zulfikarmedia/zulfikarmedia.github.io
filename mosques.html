@@ -131,7 +131,7 @@ $("reset").addEventListener("click",()=>{map.setView([9.145,40.4897],6);markers.
 
 async function loadApprovedMosques(){
  try{
-  const snap=await db.collection("mosqueSubmissions").where("status","==","approved").get();
+  const snap=await db.collection("mosquesPublic").get();
   snap.forEach(doc=>{
    const d=doc.data(),p=[Number(d.lat),Number(d.lon)];if(!Number.isFinite(p[0])||!Number.isFinite(p[1]))return;
    const title=esc(d.name||"መስጂድ"),place=esc([d.region,d.city,d.notes].filter(Boolean).join(" • "));
