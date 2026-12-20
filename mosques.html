@@ -56,7 +56,7 @@ if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
 const db=firebase.firestore();
 const map=L.map("map",{scrollWheelZoom:false}).setView([9.145,40.4897],6);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).addTo(map);
-const markers=L.featureGroup().addTo(map),approvedMarkers=L.featureGroup().addTo(map);let busy=false,searchOrigin=null;
+const markers=L.featureGroup().addTo(map),approvedMarkers=L.featureGroup().addTo(map),userLocationLayer=L.featureGroup().addTo(map);let busy=false,searchOrigin=null;
 const endpoints=["https://ethiopia.overpass.openplaceguide.org/api/interpreter","https://overpass-api.de/api/interpreter"];
 const queryCache=new Map(),CACHE_TTL=10*60*1000;
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -98,7 +98,7 @@ function sortResultCards(){
   else if(badge)badge.remove();
   list.appendChild(card);
  });
- const all=markers.getLayers().concat(approvedMarkers.getLayers());
+ const all=markers.getLayers().concat(approvedMarkers.getLayers(),userLocationLayer.getLayers());
  if(all.length){const group=L.featureGroup(all),bounds=group.getBounds();if(bounds.isValid())map.fitBounds(bounds.pad(.12),{maxZoom:15})}
  map.invalidateSize();
 }
@@ -136,7 +136,7 @@ function around(lat,lon,radius){return '[out:json][timeout:25];(nwr["amenity"="p
 $("near").addEventListener("click",()=>{
  if(!navigator.geolocation){setStatus("ይህ መሣሪያ የአካባቢ መረጃን አይደግፍም።");return}
  setStatus("የአካባቢዎን ፈቃድ በመጠበቅ ላይ…");
- navigator.geolocation.getCurrentPosition(pos=>{const {latitude:lat,longitude:lon}=pos.coords;searchOrigin={lat,lon};map.setView([lat,lon],14);query(around(lat,lon,12000))},()=>setStatus("የአካባቢ ፈቃድ አልተገኘም። የመሣሪያዎን Location ያብሩና እንደገና ይሞክሩ።"),{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+ navigator.geolocation.getCurrentPosition(pos=>{const {latitude:lat,longitude:lon,accuracy}=pos.coords;searchOrigin={lat,lon};userLocationLayer.clearLayers();L.circle([lat,lon],{radius:Math.min(Math.max(accuracy||50,25),1000),color:"#2878c7",weight:1,fillColor:"#4a9bea",fillOpacity:.12}).addTo(userLocationLayer);L.circleMarker([lat,lon],{radius:8,color:"#fff",weight:3,fillColor:"#1877d2",fillOpacity:1}).bindPopup("<strong>አሁን ያሉበት ቦታ</strong><br>የቦታ ትክክለኛነት: ±"+Math.round(accuracy||0)+" ሜትር").addTo(userLocationLayer);map.setView([lat,lon],14);query(around(lat,lon,12000))},()=>setStatus("የአካባቢ ፈቃድ አልተገኘም። የመሣሪያዎን Location ያብሩና እንደገና ይሞክሩ።"),{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
 });
 function normalizeMosqueName(value){
  return String(value||"").toLocaleLowerCase().replace(/[\u200b-\u200f\uFEFF]/g,"").replace(/[\s\-_.،,؛;:()\[\]{}]+/g,"").replace(/^(masjid|mosque|ማስጂድ|መስጂድ)/,"");
