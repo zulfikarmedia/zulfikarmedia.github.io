@@ -20,14 +20,15 @@
 <img class="icon" src="zulfikar-logo-128.jpg?v=4" alt="ZULFIKAR MEDIA">
 <h1 class="brand">ZULFIKAR MEDIA</h1>
 <div class="arabic" lang="ar" dir="rtl">منصة العلم الشرعي والدعوة</div>
-<p class="desc">የእስላማዊ ደርሶችን፣ የመምህራን ትምህርቶችንና የኪታብ ደርሶችን በአንድ ቦታ ያግኙ።</p>
+<p class="desc">የእስላማዊ ደርሶችን፣ የመምህራን ትምህርቶችንና የኪታብ ደርሶችን በአንድ ቦታ ያግኙ። በሚደግፈው ብራውዘር ላይ እንደ አፕ ይጫኑት፤ Chrome ብቻ አያስፈልግም።</p>
 <button class="install" id="install">🌐 Web App ይጫኑ</button>
 <button class="share" id="share">ሊንኩን ለሌሎች ያጋሩ</button>
 <section class="steps">
 <h2>በማንኛውም ስልክ እንዴት ይጫኑ?</h2>
-<p><b>Android / Chrome፦</b> የአሳሹን ⋮ ምናሌ ይክፈቱ፤ “Install app” ወይም “Add to Home screen” ይምረጡ።</p>
-<p><b>iPhone / Safari፦</b> Share ይጫኑ፤ “Add to Home Screen” ይምረጡ።</p>
-<p><b>ሌሎች ስልኮች፦</b> ድረገጹን በዘመናዊ አሳሽ ይክፈቱ፤ ከምናሌው “Install” ወይም “Add to Home screen” ይምረጡ።</p>
+<p><b>Android፦</b> Chrome፣ Microsoft Edge፣ Samsung Internet ወይም ሌላ PWA የሚደግፍ ብራውዘር ይጠቀሙ። የብራውዘሩን ምናሌ (⋮) ወይም Share ይክፈቱ፤ “Install app”፣ “Install” ወይም “Add to Home screen” ይምረጡ።</p>
+<p><b>iPhone / iPad፦</b> Safari ውስጥ ይክፈቱ፤ Share ይጫኑ፤ “Add to Home Screen” ይምረጡ።</p>
+<p><b>ሌሎች ስልኮችና ኮምፒውተሮች፦</b> ብራውዘሩ PWA የመጫን ድጋፍ ካለው በምናሌው ውስጥ “Install” ወይም “Add to Home screen” ያገኛሉ።</p>
+<p><b>ማስታወሻ፦</b> በFacebook፣ Telegram ወይም በሌሎች የውስጥ ብራውዘሮች ውስጥ የመጫኛ አማራጩ ላይታይ ይችላል። ከምናሌው “Open in browser” በመጫን ወደ ስልክዎ ዋና ብራውዘር ይሂዱ።</p>
 </section>
 <a class="back" href="./">← ወደ ZULFIKAR MEDIA ድረገፅ</a>
 <p class="small">ZULFIKAR MEDIA • Web App — ለAndroid፣ iPhone እና ሌሎች ዘመናዊ ስልኮች።</p>
@@ -38,8 +39,13 @@ const install=document.getElementById("install");
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;});
 install.addEventListener("click",async()=>{
  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;return;}
- const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
- alert(ios?"Safari ውስጥ ይክፈቱ፤ Share → Add to Home Screen ይምረጡ።":"Chrome ውስጥ ይክፈቱ፤ ⋮ → Install app ወይም Add to Home screen ይምረጡ።");
+ const ua=navigator.userAgent;
+ const ios=/iphone|ipad|ipod/i.test(ua);
+ const inApp=/FBAN|FBAV|Instagram|Telegram|Line\//i.test(ua);
+ const msg=ios
+  ?"Safari ውስጥ ይክፈቱ፤ Share → Add to Home Screen ይምረጡ።"
+  :"በሚደግፈው ብራውዘር ውስጥ የምናሌውን (⋮) ወይም Share ይክፈቱ፤ Install app / Install / Add to Home screen ይምረጡ። Chrome ብቻ አያስፈልግም።";
+ alert((inApp?"አሁን በመተግበሪያው ውስጥ ያለ ብራውዘር እየተጠቀሙ ይሆናል። Open in browser በመጫን ወደ ውጫዊ ብራውዘር ይሂዱ።\\n\\n":"")+msg);
 });
 document.getElementById("share").addEventListener("click",async()=>{
  const data={title:"ZULFIKAR MEDIA",text:"የZULFIKAR MEDIA አፕን እዚህ ይጫኑ፦",url:location.href};
