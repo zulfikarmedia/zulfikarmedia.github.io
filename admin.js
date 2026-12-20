@@ -145,6 +145,30 @@ function loadMosqueSubmissions(){
     });
     actions.appendChild(reject);
    }
+   if(d.status==="approved"){
+    const editApproved=document.createElement("button");editApproved.type="button";editApproved.className="secondary";editApproved.textContent="የተረጋገጠውን መረጃ አስተካክል";
+    editApproved.addEventListener("click",async()=>{
+     if(!isAdmin(auth.currentUser))return;
+     const name=prompt("የመስጂዱ ስም፦",d.name||"");if(name===null)return;
+     const region=prompt("ክልል / ከተማ፦",d.region||"");if(region===null)return;
+     const city=prompt("ዞን / ከተማ / አካባቢ፦",d.city||"");if(city===null)return;
+     const notes=prompt("ተጨማሪ አድራሻ፦",d.notes||"");if(notes===null)return;
+     const latText=prompt("Latitude (የአሁኑ፦ "+d.lat+")፦",String(d.lat));if(latText===null)return;
+     const lonText=prompt("Longitude (የአሁኑ፦ "+d.lon+")፦",String(d.lon));if(lonText===null)return;
+     const lat=Number(latText),lon=Number(lonText);
+     if(name.trim().length<2||region.trim().length<2||city.trim().length<2||!Number.isFinite(lat)||lat<3||lat>15||!Number.isFinite(lon)||lon<32||lon>48){
+      alert("ስም፣ ክልል፣ አካባቢ ወይም ኮርዲኔት ትክክል አይደለም።");return;
+     }
+     editApproved.disabled=true;
+     const update={name:name.trim(),region:region.trim(),city:city.trim(),notes:notes.trim(),lat,lon,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser.uid};
+     try{
+      await db.collection("mosquesPublic").doc(doc.id).update(update);
+      await doc.ref.update(update);
+      loadMosqueSubmissions();
+     }catch(err){alert("ማስተካከል አልተቻለም፦ "+err.message);editApproved.disabled=false;}
+    });
+    actions.appendChild(editApproved);
+   }
    const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="አጥፋ";
    del.addEventListener("click",async()=>{
     if(!isAdmin(auth.currentUser)||!confirm("ይህን የመስጂድ ጥያቄ ማጥፋት ይፈልጋሉ?"))return;
