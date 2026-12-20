@@ -38,6 +38,7 @@ footer{text-align:center;color:#718078;font-size:12px;padding:18px}
 <p class="status" id="status" role="status" aria-live="polite">በከተማ ስም ይፈልጉ ወይም የአቅራቢያ ፍለጋን ይጠቀሙ።</p>
 <div class="mapwrap"><div id="map" aria-label="የመስጂዶች ካርታ"></div></div>
 <div class="results-head"><h2>የተገኙ መስጂዶች</h2><span id="count">0</span></div>
+<div class="results-head" style="margin-top:12px"><label for="resultFilter" style="font-size:13px;color:var(--muted)">በስም፣ ክልል ወይም ከተማ ውስጥ ይፈልጉ</label></div><input id="resultFilter" type="search" placeholder="ለምሳሌ፦ አዲስ አበባ፣ ሐረር..." aria-label="በመስጂድ ስም ወይም አካባቢ ውጤቶችን አጣራ" style="width:100%;padding:12px 14px;border:1px solid #d5ded6;border-radius:11px;font:inherit;margin:0 0 10px">
 <div class="list" id="results"></div>
 
 <section class="panel" style="margin-top:16px" aria-labelledby="submitTitle">
@@ -92,7 +93,7 @@ function render(elements){
   L.marker(p).bindPopup(popup).addTo(markers);
   const card=document.createElement("article");card.className="mosque mosque-osm";
   card.dataset.lat=String(p[0]);card.dataset.lon=String(p[1]);card.dataset.normalizedName=normalizeMosqueName(name);
-  card.innerHTML="<strong>"+esc(name)+"</strong><small>"+esc([t["addr:city"],t["addr:suburb"],t["addr:street"]].filter(Boolean).join(" • ")||"ትክክለኛ የጎዳና አድራሻ አልተመዘገበም")+"</small><div class='features'>"+esc(features(t).join(" • ")||"የአገልግሎት ዝርዝር አልተመዘገበም")+"</div><a href='"+url.dir+"' target='_blank' rel='noopener'>አቅጣጫ ↗</a><a href='"+url.osm+"' target='_blank' rel='noopener'>የመረጃ ምንጭ ↗</a>";
+  card.innerHTML="<strong>"+esc(name)+"</strong><small>"+esc([t["addr:city"],t["addr:suburb"],t["addr:street"]].filter(Boolean).join(" • ")||"ትክክለኛ የጎዳና አድራሻ አልተመዘገበም")+"</small><div class='features'>OSM የህዝብ መረጃ — ገና በZULFIKAR MEDIA አልተረጋገጠም።</div><div class='features'>"+esc(features(t).join(" • ")||"የአገልግሎት ዝርዝር አልተመዘገበም")+"</div><a href='"+url.dir+"' target='_blank' rel='noopener'>አቅጣጫ ↗</a><a href='"+url.osm+"' target='_blank' rel='noopener'>ምንጭ / ማስተካከያ ↗</a>";
   card.addEventListener("click",e=>{if(e.target.tagName==="A")return;map.setView(p,17);markers.eachLayer(m=>{if(m.getLatLng().lat===p[0]&&m.getLatLng().lng===p[1])m.openPopup()})});
   $("results").appendChild(card);
  });
@@ -145,6 +146,16 @@ $("visible").addEventListener("click",()=>{const b=map.getBounds(),s=b.getSouth(
 $("reset").addEventListener("click",()=>{map.setView([9.145,40.4897],6);markers.clearLayers();$("results").innerHTML="";$("count").textContent="0";setStatus("ኢትዮጵያ በካርታው ላይ ታይታለች። በአካባቢ ወይም በከተማ ይፈልጉ።")});
 
 
+function applyResultFilter(){
+ const term=$("resultFilter").value.trim().toLocaleLowerCase();
+ let visible=0;
+ $("results").querySelectorAll(".mosque").forEach(card=>{
+  const match=!term||card.textContent.toLocaleLowerCase().includes(term);
+  card.hidden=!match;if(match)visible++;
+ });
+ $("count").textContent=visible+" መስጂዶች";
+}
+$("resultFilter").addEventListener("input",applyResultFilter);
 function normalizeMosqueName(value){
  return String(value||"").toLocaleLowerCase().replace(/[\u200b-\u200f\uFEFF]/g,"").replace(/[\s\-_.،,؛;:()\[\]{}]+/g,"").replace(/^(masjid|mosque|ማስጂድ|መስጂድ)/,"");
 }
@@ -184,13 +195,12 @@ async function loadApprovedMosques(){
    card.dataset.lat=String(lat);card.dataset.lon=String(lon);
    const strong=document.createElement("strong");strong.textContent=name;card.appendChild(strong);
    const small=document.createElement("small");small.textContent=[d.region,d.city,d.notes].filter(Boolean).join(" • ");card.appendChild(small);
-   const verified=document.createElement("div");verified.className="features";verified.textContent="ZULFIKAR MEDIA የተረጋገጠ መረጃ";card.appendChild(verified);
+   const verified=document.createElement("div");verified.className="features";verified.textContent="✓ ZULFIKAR MEDIA ያረጋገጠው መረጃ"+(d.verifiedAt&&d.verifiedAt.toDate?" • "+d.verifiedAt.toDate().toLocaleDateString("am-ET"):"");card.appendChild(verified);
    const link=document.createElement("a");link.href="https://www.google.com/maps/dir/?api=1&destination="+lat+","+lon;link.target="_blank";link.rel="noopener";link.textContent="አቅጣጫ ↗";card.appendChild(link);
    card.addEventListener("click",e=>{if(e.target.tagName==="A")return;map.setView(p,17);approvedMarkers.eachLayer(marker=>{if(marker.getLatLng().lat===lat&&marker.getLatLng().lng===lon)marker.openPopup()})});
    resultList.appendChild(card);
   });
-  const total=resultList.querySelectorAll(".mosque").length;
-  $("count").textContent=total+" መስጂዶች";
+  applyResultFilter();
  }catch(e){console.warn("Approved mosque records unavailable",e)}
 }
 map.on("click",e=>{
@@ -201,6 +211,7 @@ $("mosqueSubmitForm").addEventListener("submit",async e=>{
  e.preventDefault();const status=$("mosqueSubmitStatus"),button=$("mosqueSubmitButton");
  if($("mosqueWebsite").value){status.textContent="ጥያቄው አልተቀበለም።";return}
  if(!pickedPoint){status.textContent="እባክዎ በካርታው ላይ የመስጂዱን ቦታ ይንኩ።";return}
+ if(pickedPoint.lat<3||pickedPoint.lat>15||pickedPoint.lon<32||pickedPoint.lon>48){status.textContent="እባክዎ በኢትዮጵያ ውስጥ ያለ ቦታ ይምረጡ።";return}
  const name=$("newMosqueName").value.trim(),region=$("newMosqueRegion").value.trim(),city=$("newMosqueCity").value.trim();
  if(!name||!region||!city){status.textContent="እባክዎ አስፈላጊ መረጃዎችን ይሙሉ።";return}
  button.disabled=true;status.textContent="መረጃውን በመላክ ላይ…";
