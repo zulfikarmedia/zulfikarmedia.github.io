@@ -122,3 +122,16 @@ summary{cursor:pointer}
  .zm-primary-nav a{font-size:10px;padding-inline:2px!important}
  .zm-brand strong{font-size:14px}
 }
+
+
+/* Homepage search: clearer touch targets and a calmer, accessible focus state */
+.zm-unified-search-control{min-height:58px;border-color:#d8e2d8;transition:border-color .18s ease,box-shadow .18s ease}
+.zm-unified-search-control:focus-within{border-color:#c3a66b;box-shadow:0 0 0 3px rgba(195,166,107,.18)}
+.zm-unified-search-control input{font-size:16px;line-height:1.5}
+.zm-unified-search-control button{min-height:46px;padding-inline:18px}
+.zm-unified-search-more{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+@media(max-width:390px){
+ .zm-unified-search-control{min-height:54px}
+ .zm-unified-search-control input{font-size:16px}
+ .zm-unified-search-control button{min-height:44px;padding-inline:10px}
+}
