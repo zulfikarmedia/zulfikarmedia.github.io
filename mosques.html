@@ -131,7 +131,7 @@ $("reset").addEventListener("click",()=>{map.setView([9.145,40.4897],6);markers.
 
 
 function normalizeMosqueName(value){
- return String(value||"").toLocaleLowerCase().replace(/[\\u200b-\\u200f\\uFEFF]/g,"").replace(/[\\s\\-_.،,؛;:()\\[\\]{}]+/g,"").replace(/^(masjid|mosque|ማስጂድ|መስጂድ)/,"");
+ return String(value||"").toLocaleLowerCase().replace(/[\u200b-\u200f\uFEFF]/g,"").replace(/[\s\-_.،,؛;:()\[\]{}]+/g,"").replace(/^(masjid|mosque|ማስጂድ|መስጂድ)/,"");
 }
 function distanceMeters(aLat,aLon,bLat,bLon){
  const rad=value=>value*Math.PI/180,R=6371000;
