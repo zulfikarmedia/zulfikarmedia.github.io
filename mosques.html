@@ -145,6 +145,7 @@ async function loadApprovedMosques(){
   const snap=await db.collection("mosquesPublic").get();
   const resultList=$("results");
   resultList.querySelectorAll(".mosque-approved").forEach(card=>card.remove());
+  if(!resultList.querySelector(".mosque"))resultList.replaceChildren();
   snap.forEach(doc=>{
    const d=doc.data(),lat=Number(d.lat),lon=Number(d.lon),p=[lat,lon];
    if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<3||lat>15||lon<32||lon>48)return;
