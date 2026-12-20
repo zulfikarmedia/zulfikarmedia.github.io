@@ -1194,8 +1194,22 @@ function toggleIslamicApps(){
   {match:/محمد أيوب/,file:'Jinazah(Funeral) of Ali Abdullah Jaber led by Muhammad Ayyub (cropped).jpg',page:'https://commons.wikimedia.org/wiki/File:Jinazah(Funeral)_of_Ali_Abdullah_Jaber_led_by_Muhammad_Ayyub_(cropped).jpg'},
   {match:/محسن القاسم|عبد المحسن القاسم/,file:'Abdul Mohsin Al-Qasim.jpg',page:'https://commons.wikimedia.org/wiki/File:Abdul_Mohsin_Al-Qasim.jpg'},
   {match:/كريم منصوري|کریم منصوری/,file:'عکس کریم منصوری قاری بین المللی.jpg',page:'https://commons.wikimedia.org/wiki/File:عکس_کریم_منصوری_قاری_بین_المللی.jpg'},
-  {match:/شهريار پرهيزگار|شهریار پرهیزکار|شهريار پرهيزکار/,file:'شهریار پرهیزکار 01.jpg',page:'https://commons.wikimedia.org/wiki/File:شهریار_پرهیزکار_01.jpg'}
+  {match:/شهريار پرهيزگار|شهریار پرهیزکار|شهريار پرهيزکار/,file:'شهریار پرهیزکار 01.jpg',page:'https://commons.wikimedia.org/wiki/File:شهریار_پرهیزکار_01.jpg'},
+  {match:/بندر بليلة|بندر بليلة|Bandar Baleela/i,file:'Bandar Baleela.jpg',page:'https://commons.wikimedia.org/wiki/File:Bandar_Baleela.jpg'},
+  {match:/رعد محمد الكردي|Raad Al.?Kurdi/i,file:'Raad Mohammad Al Kurdi.png',page:'https://commons.wikimedia.org/wiki/File:Raad_Mohammad_Al_Kurdi.png'},
+  {match:/عبدالباري الثبيتي|عبد الباري الثبيتي|Abdul.?Bari.*Thubaity/i,file:"Abdulbari ath-Thubaity delivering sermon at Prophet's Mosque Medina.jpg",page:"https://commons.wikimedia.org/wiki/File:Abdulbari_ath-Thubaity_delivering_sermon_at_Prophet's_Mosque_Medina.jpg"},
+  {match:/عادل الكلباني|Adel Al.?Kalbani/i,file:'Kalbani.jpg',page:'https://commons.wikimedia.org/wiki/File:Kalbani.jpg'}
  ];
+ const makeDynamicPortrait=(latin,arabic)=>{
+  const photo=photoSources.find(x=>x.match.test((arabic||'')+' '+(latin||'')));
+  if(photo){
+   const img=document.createElement('img');img.className='qari-card-photo';img.loading='lazy';img.decoding='async';img.alt='የ'+(latin||arabic||'ቃሪ')+' ፎቶ';img.referrerPolicy='no-referrer';
+   img.src=photo.url||('https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/'+encodeURIComponent(photo.file)+'&width=240');
+   img.onerror=()=>{const placeholder=document.createElement('span');placeholder.className='qari-card-photo qari-card-placeholder';placeholder.textContent='۞';img.replaceWith(placeholder);};
+   return img;
+  }
+  const placeholder=document.createElement('span');placeholder.className='qari-card-photo qari-card-placeholder';placeholder.textContent='۞';return placeholder;
+ };
  const popularity=[
   'مشاري العفاسي','عبد الباسط','السديس','المعيقلي','الحصري','المنشاوي','سعد الغامدي','ياسر الدوسري',
   'هاني الرفاعي','عبد الرشيد صوفي','فارس عباد','ناصر القطامي','محمد أيوب','أحمد بن علي العجمي','علي جابر',
@@ -1297,7 +1311,7 @@ function toggleIslamicApps(){
     mp3QuranBases.set(value,item.base.endsWith('/')?item.base:item.base+'/');
     const button=document.createElement('button');button.type='button';button.className='qari-card';
     button.dataset.qari=value;button.setAttribute('aria-pressed','false');
-    const portrait=document.createElement('span');portrait.className='qari-card-photo qari-card-placeholder';portrait.textContent='۞';button.appendChild(portrait);
+    button.appendChild(makeDynamicPortrait(item.latin,item.arabic));
     const copy=document.createElement('span');copy.className='qari-card-copy';
     const title=document.createElement('span');title.className='qari-card-name';title.textContent=item.latin;copy.appendChild(title);
     const arabic=document.createElement('span');arabic.className='qari-card-ar';arabic.textContent=item.arabic||'قارئ القرآن';copy.appendChild(arabic);
@@ -1368,7 +1382,7 @@ function toggleIslamicApps(){
     const base='https://download.quranicaudio.com/quran/'+person.relative_path.replace(/^\/+|\/+$/g,'')+'/';
     quranicAudioBases.set(value,base);
     const button=document.createElement('button');button.type='button';button.className='qari-card';button.dataset.qari=value;button.setAttribute('aria-pressed','false');
-    const portrait=document.createElement('span');portrait.className='qari-card-photo qari-card-placeholder';portrait.textContent='۞';button.appendChild(portrait);
+    button.appendChild(makeDynamicPortrait(person.name,person.arabic_name));
     const copy=document.createElement('span');copy.className='qari-card-copy';
     const title=document.createElement('span');title.className='qari-card-name';title.textContent=person.name;copy.appendChild(title);
     if(person.arabic_name){const arabic=document.createElement('span');arabic.className='qari-card-ar';arabic.textContent=person.arabic_name;copy.appendChild(arabic);}
