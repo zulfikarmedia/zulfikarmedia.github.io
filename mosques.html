@@ -74,6 +74,7 @@ const map=L.map("map",{scrollWheelZoom:false}).setView([9.145,40.4897],6);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'}).addTo(map);
 const markers=L.featureGroup().addTo(map),approvedMarkers=L.featureGroup().addTo(map);let busy=false;
 const endpoints=["https://ethiopia.overpass.openplaceguide.org/api/interpreter","https://overpass-api.de/api/interpreter"];
+const queryCache=new Map(),CACHE_TTL=10*60*1000;
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function setStatus(t){$("status").textContent=t}
 function label(tags){return tags.name||tags["name:am"]||tags["name:ar"]||tags["name:en"]||"ስም ያልተመዘገበ መስጂድ"}
@@ -104,12 +105,26 @@ async function query(q){
  if(busy)return;busy=true;$("search").disabled=$("near").disabled=$("visible").disabled=true;
  setStatus("መስጂዶችን በመፈለግ ላይ…");
  try{
-  let data=null,last=null;
-  for(const endpoint of endpoints){
-   try{const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(q),signal:AbortSignal.timeout(45000)});if(!res.ok)throw new Error("HTTP "+res.status);data=await res.json();break}catch(e){last=e}
+  let data=null,last=null,fromCache=false;
+  const cached=queryCache.get(q),now=Date.now();
+  if(cached&&now-cached.time<CACHE_TTL){data=cached.data;fromCache=true}
+  else{
+   for(const endpoint of endpoints){
+    try{
+     const res=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:"data="+encodeURIComponent(q),signal:AbortSignal.timeout(45000)});
+     if(!res.ok)throw new Error("HTTP "+res.status);
+     data=await res.json();
+     if(!data||!Array.isArray(data.elements))throw new Error("Invalid Overpass response");
+     queryCache.set(q,{data,time:Date.now()});
+     if(queryCache.size>25){const oldest=queryCache.keys().next().value;queryCache.delete(oldest)}
+     break;
+    }catch(e){last=e}
+   }
+   if(!data&&cached){data=cached.data;fromCache=true}
   }
   if(!data)throw last||new Error("API unavailable");
-  const n=render(data.elements||[]);await loadApprovedMosques();setStatus(n? n+" መስጂዶች ተገኝተዋል።":"ውጤት አልተገኘም፤ ሌላ ቦታ ይሞክሩ።");
+  const n=render(data.elements||[]);await loadApprovedMosques();
+  setStatus(n? n+" መስጂዶች ተገኝተዋል።"+(fromCache?" (የተቀመጠ መረጃ)":""):"ውጤት አልተገኘም፤ ሌላ ቦታ ይሞክሩ።");
  }catch(e){setStatus("ፍለጋው አልተሳካም። የኢንተርኔት ግንኙነትን ይፈትሹና እንደገና ይሞክሩ።")}
  finally{busy=false;$("search").disabled=$("near").disabled=$("visible").disabled=false}
 }
