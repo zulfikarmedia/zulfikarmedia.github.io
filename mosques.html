@@ -89,7 +89,8 @@ function render(elements){
   const url=links(p[0],p[1],el.id,el.type);
   const popup="<strong>"+esc(name)+"</strong><br>"+esc(t["addr:city"]||t["addr:suburb"]||t["addr:street"]||"አድራሻ አልተመዘገበም")+"<br>"+esc(features(t).join(" • "))+"<br><a target='_blank' rel='noopener' href='"+url.dir+"'>አቅጣጫ ያግኙ</a>";
   L.marker(p).bindPopup(popup).addTo(markers);
-  const card=document.createElement("article");card.className="mosque";
+  const card=document.createElement("article");card.className="mosque mosque-osm";
+  card.dataset.lat=String(p[0]);card.dataset.lon=String(p[1]);card.dataset.normalizedName=normalizeMosqueName(name);
   card.innerHTML="<strong>"+esc(name)+"</strong><small>"+esc([t["addr:city"],t["addr:suburb"],t["addr:street"]].filter(Boolean).join(" • ")||"ትክክለኛ የጎዳና አድራሻ አልተመዘገበም")+"</small><div class='features'>"+esc(features(t).join(" • ")||"የአገልግሎት ዝርዝር አልተመዘገበም")+"</div><a href='"+url.dir+"' target='_blank' rel='noopener'>አቅጣጫ ↗</a><a href='"+url.osm+"' target='_blank' rel='noopener'>የመረጃ ምንጭ ↗</a>";
   card.addEventListener("click",e=>{if(e.target.tagName==="A")return;map.setView(p,17);markers.eachLayer(m=>{if(m.getLatLng().lat===p[0]&&m.getLatLng().lng===p[1])m.openPopup()})});
   $("results").appendChild(card);
@@ -129,21 +130,50 @@ $("visible").addEventListener("click",()=>{const b=map.getBounds(),s=b.getSouth(
 $("reset").addEventListener("click",()=>{map.setView([9.145,40.4897],6);markers.clearLayers();$("results").innerHTML="";$("count").textContent="0";setStatus("ኢትዮጵያ በካርታው ላይ ታይታለች። በአካባቢ ወይም በከተማ ይፈልጉ።")});
 
 
+function normalizeMosqueName(value){
+ return String(value||"").toLocaleLowerCase().replace(/[\\u200b-\\u200f\\uFEFF]/g,"").replace(/[\\s\\-_.،,؛;:()\\[\\]{}]+/g,"").replace(/^(masjid|mosque|ማስጂድ|መስጂድ)/,"");
+}
+function distanceMeters(aLat,aLon,bLat,bLon){
+ const rad=value=>value*Math.PI/180,R=6371000;
+ const dLat=rad(bLat-aLat),dLon=rad(bLon-aLon);
+ const x=Math.sin(dLat/2)**2+Math.cos(rad(aLat))*Math.cos(rad(bLat))*Math.sin(dLon/2)**2;
+ return 2*R*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));
+}
 async function loadApprovedMosques(){
  try{
+  approvedMarkers.clearLayers();
   const snap=await db.collection("mosquesPublic").get();
+  const resultList=$("results");
+  resultList.querySelectorAll(".mosque-approved").forEach(card=>card.remove());
   snap.forEach(doc=>{
-   const d=doc.data(),p=[Number(d.lat),Number(d.lon)];if(!Number.isFinite(p[0])||!Number.isFinite(p[1]))return;
-   const title=esc(d.name||"መስጂድ"),place=esc([d.region,d.city,d.notes].filter(Boolean).join(" • "));
-   L.marker(p).bindPopup("<strong>"+title+"</strong><br>"+place+"<br><small>ZULFIKAR MEDIA የተረጋገጠ መረጃ</small><br><a target='_blank' rel='noopener' href='https://www.google.com/maps/dir/?api=1&destination="+p[0]+","+p[1]+"'>አቅጣጫ ያግኙ</a>").addTo(approvedMarkers);
-   const card=document.createElement("article");card.className="mosque";
-   const strong=document.createElement("strong");strong.textContent=d.name||"መስጂድ";card.appendChild(strong);
+   const d=doc.data(),lat=Number(d.lat),lon=Number(d.lon),p=[lat,lon];
+   if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<3||lat>15||lon<32||lon>48)return;
+   const name=d.name||"መስጂድ",normalized=normalizeMosqueName(name);
+   const duplicateCards=[...resultList.querySelectorAll(".mosque-osm")].filter(card=>{
+    const otherLat=Number(card.dataset.lat),otherLon=Number(card.dataset.lon);
+    const distance=distanceMeters(lat,lon,otherLat,otherLon);
+    return distance<=35||(normalized&&normalized===card.dataset.normalizedName&&distance<=180);
+   });
+   duplicateCards.forEach(card=>{
+    const oldLat=Number(card.dataset.lat),oldLon=Number(card.dataset.lon);
+    card.remove();
+    markers.eachLayer(marker=>{
+     const point=marker.getLatLng();
+     if(distanceMeters(oldLat,oldLon,point.lat,point.lng)<2)markers.removeLayer(marker);
+    });
+   });
+   const title=esc(name),place=esc([d.region,d.city,d.notes].filter(Boolean).join(" • "));
+   L.marker(p).bindPopup("<strong>"+title+"</strong><br>"+place+"<br><small>ZULFIKAR MEDIA የተረጋገጠ መረጃ</small><br><a target='_blank' rel='noopener' href='https://www.google.com/maps/dir/?api=1&destination="+lat+","+lon+"'>አቅጣጫ ያግኙ</a>").addTo(approvedMarkers);
+   const card=document.createElement("article");card.className="mosque mosque-approved";
+   card.dataset.lat=String(lat);card.dataset.lon=String(lon);
+   const strong=document.createElement("strong");strong.textContent=name;card.appendChild(strong);
    const small=document.createElement("small");small.textContent=[d.region,d.city,d.notes].filter(Boolean).join(" • ");card.appendChild(small);
-   const link=document.createElement("a");link.href="https://www.google.com/maps/dir/?api=1&destination="+p[0]+","+p[1];link.target="_blank";link.rel="noopener";link.textContent="አቅጣጫ ↗";card.appendChild(link);
-   card.addEventListener("click",e=>{if(e.target.tagName==="A")return;map.setView(p,17);approvedMarkers.eachLayer(marker=>{if(marker.getLatLng().lat===p[0]&&marker.getLatLng().lng===p[1])marker.openPopup()})});
-   $("results").appendChild(card);
+   const verified=document.createElement("div");verified.className="features";verified.textContent="ZULFIKAR MEDIA የተረጋገጠ መረጃ";card.appendChild(verified);
+   const link=document.createElement("a");link.href="https://www.google.com/maps/dir/?api=1&destination="+lat+","+lon;link.target="_blank";link.rel="noopener";link.textContent="አቅጣጫ ↗";card.appendChild(link);
+   card.addEventListener("click",e=>{if(e.target.tagName==="A")return;map.setView(p,17);approvedMarkers.eachLayer(marker=>{if(marker.getLatLng().lat===lat&&marker.getLatLng().lng===lon)marker.openPopup()})});
+   resultList.appendChild(card);
   });
-  const total=Number(($("count").textContent.match(/\d+/)||[0])[0])+snap.size;
+  const total=resultList.querySelectorAll(".mosque").length;
   $("count").textContent=total+" መስጂዶች";
  }catch(e){console.warn("Approved mosque records unavailable",e)}
 }
