@@ -100,7 +100,7 @@ $("near").addEventListener("click",()=>{
 $("search").addEventListener("click",async()=>{
  const place=$("place").value.trim();if(!place){setStatus("እባክዎ የከተማ ወይም የአካባቢ ስም ያስገቡ።");return}
  setStatus("የተጻፈውን ቦታ በመፈለግ ላይ…");
- try{const u="https://nominatim.openstreetmap.org/search?format=jsonv2&country=Ethiopia&limit=1&q="+encodeURIComponent(place+", Ethiopia");const res=await fetch(u,{headers:{Accept:"application/json"}});if(!res.ok)throw 0;const a=await res.json();if(!a.length)throw 0;const lat=Number(a[0].lat),lon=Number(a[0].lon);map.setView([lat,lon],13);await query(around(lat,lon,9000))}
+ try{const u="https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&name="+encodeURIComponent(place);const res=await fetch(u);if(!res.ok)throw 0;const data=await res.json();const a=(data.results||[]).filter(x=>x.country_code==="ET");if(!a.length)throw 0;const hit=a[0],lat=Number(hit.latitude),lon=Number(hit.longitude);map.setView([lat,lon],13);await query(around(lat,lon,9000))}
  catch(e){setStatus("ቦታው አልተገኘም። ስሙን በሌላ አጻጻፍ ይሞክሩ።")}
 });
 $("place").addEventListener("keydown",e=>{if(e.key==="Enter")$("search").click()});
