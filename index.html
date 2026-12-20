@@ -1232,7 +1232,8 @@ function toggleIslamicApps(){
     if(!person||!person.id||!person.name||!person.relative_path||!String(person.file_formats||'').toLowerCase().includes('mp3'))return;
     const nameKey=canonicalName(person.name);
     if(!wantedSet.has(nameKey))return;
-    if(apiSeen.has(nameKey)||[...known].some(k=>k===nameKey||k.includes(nameKey)&&nameKey.length>8||nameKey.includes(k)&&k.length>8))return;
+    const hasEdition=/\b(murattal|mujawwad|taraweeh|warsh|qaloon|doori|soosi|khalaf)\b/.test(nameKey);
+    if(apiSeen.has(nameKey)||[...known].some(k=>k===nameKey||(!hasEdition&&(k.includes(nameKey)&&nameKey.length>8||nameKey.includes(k)&&k.length>8))))return;
     apiSeen.add(nameKey);
     const value='quranicaudio|'+person.id;
     const label=person.name+(person.arabic_name?' · '+person.arabic_name:'');
