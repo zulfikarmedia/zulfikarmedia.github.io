@@ -161,7 +161,6 @@ async function loadApprovedMosques(){
    card.addEventListener("click",e=>{if(e.target.tagName==="A")return;map.setView(p,17);approvedMarkers.eachLayer(marker=>{if(marker.getLatLng().lat===lat&&marker.getLatLng().lng===lon)marker.openPopup()})});
    resultList.appendChild(card);
   });
-  applyResultFilter();
  }catch(e){console.warn("Approved mosque records unavailable",e)}
 }
 
