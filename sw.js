@@ -1,4 +1,4 @@
-const CACHE_NAME="zulfikar-media-v254";const APP_SHELL = [
+const CACHE_NAME="zulfikar-media-v255";const APP_SHELL = [
   "./",
   "./index.html",
   "./admin.html",
@@ -33,6 +33,8 @@ const CACHE_NAME="zulfikar-media-v254";const APP_SHELL = [
   "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
   "./hadith.html",
   "./hadith-center.html",
+  "./hadith-service.js",
+  "./hadith.css",
   "./privacy.html",
   "./terms.html",
   "./site.css",
