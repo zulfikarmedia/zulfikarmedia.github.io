@@ -135,3 +135,50 @@ summary{cursor:pointer}
  .zm-unified-search-control input{font-size:16px}
  .zm-unified-search-control button{min-height:44px;padding-inline:10px}
 }
+
+
+/* Quran reciter area: strengthen text contrast on every screen */
+#quran-recitation .qari-head,
+#quran-recitation .qari-gallery-head,
+#quran-recitation .qari-panel,
+#quran-recitation .qari-card-copy{color:#fff}
+#quran-recitation .qari-title{
+  color:#fff!important;
+  font-weight:900;
+  text-shadow:0 2px 10px rgba(0,0,0,.48);
+}
+#quran-recitation .qari-kicker{
+  color:#ffe39a!important;
+  font-weight:800;
+  text-shadow:0 1px 5px rgba(0,0,0,.55);
+}
+#quran-recitation .qari-subtitle{
+  color:#fff!important;
+  font-weight:600;
+  text-shadow:0 1px 5px rgba(0,0,0,.5);
+}
+#quran-recitation .qari-gallery-head strong{color:#fff!important;font-weight:900}
+#quran-recitation .qari-gallery-head span{color:#fff!important;font-weight:600}
+#quran-recitation .qari-card{
+  background:linear-gradient(145deg,#174b3b,#10382d)!important;
+  border-color:rgba(255,226,157,.55)!important;
+}
+#quran-recitation .qari-card-name{
+  color:#fff!important;
+  font-weight:900;
+  text-shadow:0 1px 3px rgba(0,0,0,.42);
+}
+#quran-recitation .qari-card-ar{color:#ffe39a!important;font-weight:700}
+#quran-recitation .qari-card-credit{color:#fff!important}
+#quran-recitation .qari-now strong{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+#quran-recitation .qari-now span,
+#quran-recitation .qari-note{color:#f4f7f3!important}
+#quran-recitation .qari-status{color:#ffe39a!important;font-weight:700}
+#quran-recitation .qari-field label{color:#ffe39a!important}
+#quran-recitation .qari-card:focus-visible,
+#quran-recitation .qari-gallery-more:focus-visible{outline:3px solid #fff!important;outline-offset:4px}
+@media(max-width:600px){
+  #quran-recitation .qari-subtitle{font-size:15px;line-height:1.9}
+  #quran-recitation .qari-gallery-head span{font-size:13px}
+  #quran-recitation .qari-card-name{font-size:13px}
+}
