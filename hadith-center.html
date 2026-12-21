@@ -44,7 +44,7 @@
 <h2 id="hdSearchTitle">🔎 ሐዲስን በጽሑፉ ይፈልጉ</h2>
 <p class="hd-note">የሐዲሱን አንድ ክፍል በዓረብኛ ያስገቡ። የፍለጋ ውጤቱ ከHDith ይመጣል።</p>
 <div class="hd-search-frame">
-<iframe title="HDith የሐዲስ ፍለጋ" src="https://hdith.com/embed/searchbox?width=400&amp;prefill=%D8%A3%D8%AF%D8%AE%D9%84%20%D8%AC%D8%B2%D8%A1%D8%A7%D9%8B%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB&amp;button=%D8%A8%D8%AD%D8%AB&amp;theme=light&amp;newwindow=yes&amp;summary=yes" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write"></iframe>
+<iframe title="HDith የሐዲስ ፍለጋ" id="hdithSearchFrame" src="https://hdith.com/embed/searchbox?width=400&amp;prefill=%D8%A3%D8%AF%D8%AE%D9%84%20%D8%AC%D8%B2%D8%A1%D8%A7%D9%8B%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AD%D8%AF%D9%8A%D8%AB&amp;button=%D8%A8%D8%AD%D8%AB&amp;theme=light&amp;newwindow=yes&amp;summary=yes" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write"></iframe>
 </div>
 <div class="hd-actions">
 <a class="hd-action hd-primary" href="https://hdith.com/encyclopedia" target="_blank" rel="noopener noreferrer">📚 የሐዲስ ኢንሳይክሎፒዲያን ይክፈቱ</a>
@@ -54,6 +54,6 @@
 </section>
 <div class="hd-footer">የውጭ የሐዲስ መረጃ አቅራቢ፦ HDith.com · ZULFIKAR MEDIA</div>
 </main>
-<script>if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<script>(function(){const frame=document.getElementById("hdithSearchFrame");const term=new URLSearchParams(location.search).get("q");if(frame&&term){const src=new URL("https://hdith.com/embed/searchbox");src.searchParams.set("width","400");src.searchParams.set("prefill",term);src.searchParams.set("button","بحث");src.searchParams.set("theme","light");src.searchParams.set("newwindow","yes");src.searchParams.set("summary","yes");frame.src=src.toString();}})();if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body>
 </html>
