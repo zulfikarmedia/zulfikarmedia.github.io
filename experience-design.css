@@ -385,3 +385,27 @@ summary{cursor:pointer}
  .app-install-feature-icon,.app-install-ring,.app-install-live-dot,
  .app-install-feature-actions button,.app-install-feature-spark{animation:none!important}
 }
+
+
+/* Double the install feature's motion: stronger movement, quicker rhythm, still smooth */
+.app-install-feature-inner:before{animation-duration:2.5s!important}
+.app-install-feature-inner:after{animation-duration:3.5s!important}
+.app-install-feature-icon{animation-duration:1.7s!important}
+.app-install-ring{animation-duration:1.35s!important}
+.app-install-live-dot{animation-duration:.9s!important}
+.app-install-feature-actions button{animation-duration:1.6s!important}
+.app-install-feature-spark.spark-one{animation-duration:1.6s!important}
+.app-install-feature-spark.spark-two{animation-duration:1.3s!important}
+.app-install-feature-copy{animation:zmInstallCopy 2.8s ease-in-out infinite}
+.app-install-feature-copy h2{animation:zmInstallTitle 2s ease-in-out infinite}
+.app-install-benefits span{animation:zmInstallBenefit 2.4s ease-in-out infinite}
+.app-install-benefits span:nth-child(2){animation-delay:.2s}
+.app-install-benefits span:nth-child(3){animation-delay:.4s}
+.app-install-visitor-count{animation:zmInstallVisitor 2.2s ease-in-out infinite}
+@keyframes zmInstallCopy{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes zmInstallTitle{0%,100%{text-shadow:0 0 0 rgba(239,211,151,0)}50%{text-shadow:0 0 13px rgba(239,211,151,.42)}}
+@keyframes zmInstallBenefit{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes zmInstallVisitor{0%,100%{box-shadow:0 0 0 rgba(239,211,151,0)}50%{box-shadow:0 0 15px rgba(239,211,151,.2)}}
+@media(prefers-reduced-motion:reduce){
+ .app-install-feature-copy,.app-install-feature-copy h2,.app-install-benefits span,.app-install-visitor-count{animation:none!important}
+}
