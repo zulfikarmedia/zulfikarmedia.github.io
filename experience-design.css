@@ -309,3 +309,79 @@ summary{cursor:pointer}
  border-color:rgba(239,211,151,.72);
  box-shadow:0 22px 48px rgba(0,0,0,.2),inset 0 0 0 7px rgba(255,255,255,.045);
 }
+
+
+/* Restore a lively, welcoming install invitation without intrusive motion */
+.app-install-feature-inner{
+ animation:zmInstallEntrance .75s cubic-bezier(.2,.75,.25,1) both;
+}
+.app-install-feature-inner:before{
+ animation:zmInstallFrame 5s ease-in-out infinite;
+}
+.app-install-feature-inner:after{
+ animation:zmInstallHalo 7s ease-in-out infinite;
+}
+.app-install-feature-icon{
+ animation:zmInstallFloat 3.4s ease-in-out infinite!important;
+}
+.app-install-ring{
+ animation:zmInstallRing 2.7s ease-out infinite!important;
+}
+.app-install-live-dot{
+ animation:zmInstallDot 1.8s ease-in-out infinite!important;
+}
+.app-install-feature-actions button{
+ background-size:200% 100%;
+ animation:zmInstallButton 3.2s ease-in-out infinite!important;
+ box-shadow:0 8px 22px rgba(3,26,20,.34),0 0 0 0 rgba(233,211,159,.26)!important;
+}
+.app-install-feature-actions button:hover{
+ transform:translateY(-3px) scale(1.015)!important;
+ filter:brightness(1.07)!important;
+}
+.app-install-feature-spark{
+ display:block!important;
+}
+.app-install-feature-spark.spark-one{
+ animation:zmInstallSpark 3.2s ease-in-out infinite!important;
+}
+.app-install-feature-spark.spark-two{
+ animation:zmInstallSpark 2.6s ease-in-out infinite reverse!important;
+}
+@keyframes zmInstallEntrance{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes zmInstallFrame{
+ 0%,100%{opacity:.45;transform:scale(1)}
+ 50%{opacity:1;transform:scale(.994)}
+}
+@keyframes zmInstallHalo{
+ 0%,100%{transform:scale(.94);opacity:.45}
+ 50%{transform:scale(1.06);opacity:.9}
+}
+@keyframes zmInstallFloat{
+ 0%,100%{transform:translateY(0) rotate(0)}
+ 50%{transform:translateY(-7px) rotate(-1.5deg)}
+}
+@keyframes zmInstallRing{
+ 0%{transform:scale(.9);opacity:.9}
+ 100%{transform:scale(1.28);opacity:0}
+}
+@keyframes zmInstallDot{
+ 0%,100%{box-shadow:0 0 0 4px rgba(233,211,159,.16)}
+ 50%{box-shadow:0 0 0 9px rgba(233,211,159,.3)}
+}
+@keyframes zmInstallButton{
+ 0%,100%{background-position:0% 50%;box-shadow:0 8px 22px rgba(3,26,20,.34),0 0 0 0 rgba(233,211,159,.18)}
+ 50%{background-position:100% 50%;box-shadow:0 10px 26px rgba(3,26,20,.4),0 0 0 6px rgba(233,211,159,.12)}
+}
+@keyframes zmInstallSpark{
+ 0%,100%{transform:translateY(0) rotate(0) scale(.9);opacity:.5}
+ 50%{transform:translateY(-10px) rotate(24deg) scale(1.18);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-install-feature-inner,.app-install-feature-inner:before,.app-install-feature-inner:after,
+ .app-install-feature-icon,.app-install-ring,.app-install-live-dot,
+ .app-install-feature-actions button,.app-install-feature-spark{animation:none!important}
+}
