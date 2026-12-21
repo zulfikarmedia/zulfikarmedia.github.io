@@ -263,3 +263,49 @@ summary{cursor:pointer}
 @media(prefers-reduced-motion:reduce){
  #quran-recitation .qari-card{transition:none}
 }
+
+
+/* Forest-green backdrop for the Quran recitation section */
+#quran-recitation.qari-section{
+ background:
+  radial-gradient(ellipse at 88% 12%,rgba(211,178,105,.17),transparent 29%),
+  radial-gradient(ellipse at 8% 92%,rgba(91,145,108,.16),transparent 32%),
+  linear-gradient(145deg,#174b38 0%,#103a2c 54%,#0b3024 100%);
+ border-block:1px solid #b99552;
+ color:#fff;
+}
+#quran-recitation .qari-head,
+#quran-recitation .qari-title,
+#quran-recitation .qari-subtitle,
+#quran-recitation .qari-gallery-head,
+#quran-recitation .qari-gallery-head strong,
+#quran-recitation .qari-gallery-head span{
+ color:#fff!important;
+}
+#quran-recitation .qari-title{
+ text-shadow:0 2px 12px rgba(0,0,0,.24);
+}
+#quran-recitation .qari-subtitle{
+ color:#e5eee6!important;
+}
+#quran-recitation .qari-kicker{
+ background:rgba(255,255,255,.09);
+ border-color:rgba(229,202,143,.65);
+ color:#f5dfa9!important;
+}
+#quran-recitation .qari-hero-points span{
+ background:rgba(255,255,255,.09);
+ border-color:rgba(255,255,255,.22);
+ color:#f8f4e8;
+}
+#quran-recitation .qari-gallery-head strong:before{
+ background:#dfbd75;
+ box-shadow:0 0 12px rgba(223,189,117,.35);
+}
+#quran-recitation .qari-gallery-head span{
+ color:#dce9df!important;
+}
+#quran-recitation .qari-visual-stage{
+ border-color:rgba(239,211,151,.72);
+ box-shadow:0 22px 48px rgba(0,0,0,.2),inset 0 0 0 7px rgba(255,255,255,.045);
+}
