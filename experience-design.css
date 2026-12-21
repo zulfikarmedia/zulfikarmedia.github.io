@@ -88,7 +88,7 @@ summary{cursor:pointer}
 }
 
 /* Calm interaction and a simpler, easier-to-scan homepage navigation */
-#zmSplash{display:none!important}
+/* The homepage welcome screen is enabled for a timed 3-second introduction. */
 .app-install-feature-icon,.app-install-ring,.app-install-live-dot,
 .app-install-feature-actions button,.app-install-feature-spark{animation:none!important}
 .app-install-feature-spark{display:none!important}
