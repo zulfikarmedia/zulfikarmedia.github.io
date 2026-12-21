@@ -18,6 +18,7 @@ add('የመምህራን ዝርዝር','ሁሉም መምህራን','teachers.html
 tasks.push(fetch('library.html').then(r=>r.ok?r.text():Promise.reject()).then(html=>scanPage(html,'.book-card','h3','p',()=> 'library.html','ኪታብ')));
 tasks.push(fetch('videos.html').then(r=>r.ok?r.text():Promise.reject()).then(html=>scanPage(html,'.video-card','h3, h2, strong','p',el=>el.querySelector('a[href]')?.getAttribute('href')||el.querySelector('iframe[src]')?.getAttribute('src')||'videos.html','ቪዲዮ')));
 tasks.push(fetch('index.html').then(r=>r.ok?r.text():Promise.reject()).then(html=>scanPage(html,'.cards .card','h3','p',el=>el.querySelector('a[href]')?.getAttribute('href')||'index.html','የትምህርት ዘርፍ')));
+tasks.push(fetch('amharic-books.html').then(r=>r.ok?r.text():Promise.reject()).then(html=>scanPage(html,'article.book','h2','.desc',el=>'amharic-books.html?q='+encodeURIComponent(el.querySelector('h2')?.textContent||''),'የአማርኛ መጽሐፍ')));
 await Promise.allSettled(tasks);
 status.textContent='የተዘጋጁ ይዘቶች፦ '+items.length+'። ለመፈለግ ይጻፉ።';
 const initial=new URLSearchParams(location.search).get('q');if(initial){input.value=initial;run()}
@@ -26,6 +27,7 @@ const initial=new URLSearchParams(location.search).get('q');if(initial){input.va
 function run(){
 const q=norm(input.value),terms=q.split(' ').filter(Boolean);
 results.replaceChildren();
+if(terms.length){add('HDith ላይ ይህን ሐዲስ ፈልግ', 'የሐዲስ ጽሑፍ፣ ምንጭና ደረጃ በHDith ይመልከቱ','hadith-center.html?q='+encodeURIComponent(input.value.trim()),'የሐዲስ ፍለጋ',input.value.trim());}
 if(!terms.length){status.textContent='ለመፈለግ ቃል ያስገቡ።';return}
 const matches=items.map((x,i)=>({...x,i,score:terms.reduce((n,t)=>n+(x.search.includes(t)?(x.search.startsWith(t)?3:1):0),0)})).filter(x=>x.score===terms.length||x.score>0).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,60);
 status.textContent='የተገኙ ውጤቶች፦ '+matches.length+(matches.length===60?' (ከ60 በላይ ካሉ የተመረጡት ብቻ)':'');
