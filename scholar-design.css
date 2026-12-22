@@ -1,0 +1,56 @@
+/* ZULFIKAR MEDIA — Scholar visual system v1.0
+   UI-only layer: no scripts, external assets, or content changes. */
+:root{
+  --zm-scholar-green:#1B4D3E;
+  --zm-scholar-green-deep:#12392f;
+  --zm-scholar-gold:#C5A059;
+  --zm-scholar-paper:#FDFBF7;
+  --zm-scholar-card:#FFFFFF;
+  --zm-scholar-ink:#2C3E50;
+  --zm-scholar-muted:#718078;
+  --zm-scholar-line:#EAEAEA;
+  --zm-scholar-radius:8px;
+  --zm-scholar-shadow:0 5px 18px rgba(27,77,62,.055);
+}
+html{scroll-behavior:smooth}
+body{background:var(--zm-scholar-paper);color:var(--zm-scholar-ink);font-family:"Noto Sans Ethiopic",Arial,system-ui,sans-serif}
+:lang(am),[lang="am"]{font-family:"Noto Sans Ethiopic",Arial,sans-serif}
+:lang(ar),[lang="ar"],[dir="rtl"],.arabic,.qm-ar,.hd-arabic{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif}
+header,.zm-main-header{background:var(--zm-scholar-green);color:#fff;border-bottom:1px solid rgba(197,160,89,.45)}
+header a{color:inherit}
+button,.btn,.button,.primary-button,.secondary-button{min-height:48px;border-radius:6px}
+input,select,textarea{min-height:46px;border-radius:6px}
+:focus-visible{outline:3px solid var(--zm-scholar-gold)!important;outline-offset:3px!important}
+.card,.panel,.teacher,.media-card,.item,.book,.hd-panel,.qm-card,.result,.stat,.stat-card{
+  border-radius:var(--zm-scholar-radius);
+  border-color:var(--zm-scholar-line);
+  box-shadow:var(--zm-scholar-shadow);
+  background:var(--zm-scholar-card);
+}
+h1,h2,h3,.section-title,.hd-panel h2{color:var(--zm-scholar-green)}
+.hero,.zm-hero,.hd-hero,.qm-top{background:var(--zm-scholar-green)}
+.hero h1,.zm-hero h1,.hd-hero h1{color:#fff}
+.hero .kicker,.zm-section-kicker,.hd-kicker{color:var(--zm-scholar-gold)}
+a{ text-underline-offset:3px }
+.card a,.download,.read{border-radius:6px}
+.qm-ar{font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;font-size:clamp(28px,3vw,36px);line-height:2.1;color:var(--zm-scholar-green)}
+.qm-ayah-no{color:var(--zm-scholar-green);border-color:#e6d5b5;background:#fbf6ea}
+.qm-audio{background:var(--zm-scholar-green);border-color:var(--zm-scholar-gold)}
+.hd-hero{border:1px solid rgba(197,160,89,.55)}
+.hd-hero h1{color:#fff}
+.hd-panel h2{color:var(--zm-scholar-green)}
+.page-books .cover{aspect-ratio:3/4}
+.page-audio .media-card img{aspect-ratio:16/9;object-fit:cover;height:auto}
+.page-audio .filter.active,.page-books .chips button[aria-pressed=true]{background:var(--zm-scholar-green);border-color:var(--zm-scholar-green)}
+.searchbox,.search,.qm-controls input,.qm-controls select{border-color:var(--zm-scholar-line)}
+.searchbox button,.searchbox button:hover{background:var(--zm-scholar-green);color:#fff}
+@media(max-width:600px){
+  .section{padding-inline:16px}
+  .card,.panel,.media-card,.book{padding:16px}
+  .qm-ar{font-size:28px;line-height:2.15}
+  .hd-wrap{padding-bottom:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
