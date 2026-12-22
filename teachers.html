@@ -167,7 +167,7 @@ function lessonMarkup(x){
  '<div class="lesson-actions"><a target="_blank" rel="noopener" href="'+escapeHtml(lessonUrl(x))+'">⬇️ በቴሌግራም ክፈት / አውርድ ↗</a>'+
  '<button type="button" class="embed-lesson" data-post="'+post+'" data-channel="'+channel+'">በድረገጹ ላይ ተመልከት</button>'+
  '<button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+post+'" data-lesson-key="'+key+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div>'+
- '<div class="lesson-note"><textarea rows="2" data-note-post="'+post+'" data-note-key="'+key+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+post+'" data-note-key="'+key+'">ማስታወሻ አስቀምጥ</button></div>'+
+ '<div class="lesson-note"><textarea rows="2" aria-label="የደርስ የግል ማስታወሻ" data-note-post="'+post+'" data-note-key="'+key+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+post+'" data-note-key="'+key+'">ማስታወሻ አስቀምጥ</button></div>'+
  '<div class="telegram-preview" id="preview-'+channel+'-'+post+'" hidden></div>';
 }
 function subjectLessonMarkup(x){
@@ -177,7 +177,7 @@ function subjectLessonMarkup(x){
  '<details class="subject-tools"><summary>ተጨማሪ አማራጮች</summary><div class="lesson-actions">'+
  '<button type="button" class="embed-lesson" data-post="'+post+'" data-channel="'+channel+'">በድረገጹ ላይ ተመልከት</button>'+
  '<button type="button" class="save-lesson'+(saved?' is-saved':'')+'" data-save-post="'+post+'" data-lesson-key="'+key+'" aria-pressed="'+saved+'">'+(saved?'✓ ተቀምጧል':'☆ አስቀምጥ')+'</button></div>'+
- '<div class="lesson-note"><textarea rows="2" data-note-post="'+post+'" data-note-key="'+key+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+post+'" data-note-key="'+key+'">ማስታወሻ አስቀምጥ</button></div>'+
+ '<div class="lesson-note"><textarea rows="2" aria-label="የደርስ የግል ማስታወሻ" data-note-post="'+post+'" data-note-key="'+key+'" placeholder="ስለዚህ ደርስ የግል ማስታወሻ ይጻፉ…">'+escapeNote(note)+'</textarea><button type="button" class="save-lesson-note" data-note-save="'+post+'" data-note-key="'+key+'">ማስታወሻ አስቀምጥ</button></div>'+
  '<div class="telegram-preview" id="preview-'+channel+'-'+post+'" hidden></div></details>';
 }
 
