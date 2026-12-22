@@ -1818,16 +1818,7 @@ if ("serviceWorker" in navigator) {
  });
 })();
 </script>
-<script>
-(function(){
- const splash=document.getElementById('zmSplash');
- if(!splash)return;
- // Show the animated welcome screen briefly, then enter the homepage silently.
- window.setTimeout(()=>{
-  splash.classList.add('zm-splash-hide');
-  window.setTimeout(()=>splash.remove(),700);
- },2500);
-})();</script>
+
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
