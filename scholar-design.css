@@ -127,3 +127,19 @@ img{max-width:100%}
   .page-audio .media-card img{aspect-ratio:16/9}
   .page-books .cover img,.page-books .book-cover img,.book-card img{aspect-ratio:3/4}
 }
+
+/* Real Amharic book-cover images use a stable portrait frame */
+.page-books .cover.has-image{
+  min-height:0;
+  height:auto;
+  aspect-ratio:3/4;
+  padding:0;
+  overflow:hidden;
+}
+.page-books .cover.has-image img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-height:none;
+  object-fit:contain;
+}
