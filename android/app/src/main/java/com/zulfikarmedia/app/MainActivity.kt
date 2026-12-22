@@ -14,7 +14,7 @@ import android.webkit.CookieManager
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
-    private val homeUrl = "https://saladinasfaw3-cmd.github.io/islamic-website/"
+    private val homeUrl = "https://zulfikarmedia.github.io/"
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,7 +34,7 @@ class MainActivity : Activity() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val url = request?.url ?: return false
                 val host = url.host ?: return false
-                if (host == "saladinasfaw3-cmd.github.io" || host == "t.me") return false
+                if (host == "zulfikarmedia.github.io" || host == "t.me") return false
                 return try {
                     startActivity(Intent(Intent.ACTION_VIEW, url))
                     true
