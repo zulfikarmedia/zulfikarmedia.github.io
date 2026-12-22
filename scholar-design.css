@@ -104,3 +104,26 @@ a{ text-underline-offset:3px }
  .hd-hero-art{height:165px;transform:scale(.9)}
 }
 @media(max-width:350px){.cards{grid-template-columns:1fr}.card{min-height:0}}
+
+/* Image presentation: consistent crops without distorting brand marks */
+img{max-width:100%}
+.zm-app-logo,.zm-splash-logo{object-fit:contain}
+.teacher img,.teacher-avatar img{object-fit:cover}
+.page-audio .media-card img,
+.page-audio .audio-cover img,
+.page-books .cover img,
+.page-books .book-cover img,
+.book-card img{
+  display:block;width:100%;height:auto;object-fit:cover;
+}
+.page-audio .media-card img,
+.page-audio .audio-cover img{aspect-ratio:16/9}
+.page-books .cover img,
+.page-books .book-cover img,
+.book-card img{aspect-ratio:3/4}
+.page-audio .media-card,
+.page-books .book-card{min-width:0;overflow:hidden}
+@media(max-width:600px){
+  .page-audio .media-card img{aspect-ratio:16/9}
+  .page-books .cover img,.page-books .book-cover img,.book-card img{aspect-ratio:3/4}
+}
