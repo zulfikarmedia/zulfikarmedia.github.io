@@ -62,7 +62,7 @@ audio,video{display:block;width:100%;margin-top:12px;border-radius:10px}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 (()=>{"use strict";
-const config={apiKey:"AIzaSyANF3TF_G_Kq9oKvJNR8QfykMu2u5KN9yPo",authDomain:"zulfikar-media.firebaseapp.com",projectId:"zulfikar-media",messagingSenderId:"320163255690",appId:"1:320163255690:web:0c42c38f0a50076aa52473"};
+const config={apiKey:"AIzaSyANF3TFG_Kq9oKvJNR8QfykMu2u5KN9yPo",authDomain:"zulfikar-media.firebaseapp.com",projectId:"zulfikar-media",messagingSenderId:"320163255690",appId:"1:320163255690:web:0c42c38f0a50076aa52473"};
 const root=document.getElementById("mediaList"),buttons=[...document.querySelectorAll("[data-filter]")];
 if(!window.firebase){root.className="empty";root.textContent="የሚዲያ አገልግሎቱን ማግኘት አልተቻለም። ኢንተርኔትዎን ያረጋግጡና ገጹን ያድሱ።";return;}
 try{if(!firebase.apps.length)firebase.initializeApp(config);}catch(error){console.error("Firebase initialization failed:",error);root.className="empty";root.textContent="የሚዲያ አገልግሎቱ ለጊዜው አልተከፈተም። ገጹን እንደገና ያድሱ።";return;}
