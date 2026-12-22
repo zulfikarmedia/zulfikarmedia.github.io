@@ -1,3 +1,3 @@
 name = "zulfikar-media-api"
-main = "dorar-worker.js"
+main = "worker.js"
 compatibility_date = "2026-12-14"
