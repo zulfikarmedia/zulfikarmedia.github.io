@@ -47,19 +47,19 @@ form.addEventListener('submit',async event=>{
   if(!rows.length){status.textContent='በHadithShare ውስጥ የሚዛመድ ሐዲስ አልተገኘም።';return;}
   rows.forEach(item=>{
    const card=node('article','hd-result');
-   const arabic=item.arabic||{};
-   const source=item.source||{};
-   const title=arabic.title||item.title||item.slug||'ሐዲስ';
-   const top=node('div','hd-result-top',title+(source.reference?' • '+source.reference:''));
-   const body=node('p','hd-arabic',arabic.full||arabic.text||'');
+   const arabic=item.arabic||{},source=item.source||{};
+   const title=arabic.title||item.slug||'ሐዲስ';
+   const reference=[source.attribution,source.reference].filter(Boolean).join(' • ');
+   const top=node('div','hd-result-top',title+(reference?' • '+reference:''));
+   const body=node('p','hd-arabic',arabic.full||arabic.text||'የሐዲሱ ጽሑፍ አልተገኘም።');
    body.lang='ar';body.dir='rtl';
-   const grade=node('div','hd-grade',[source.grade,item.grade].filter(Boolean).join(' • ')||'የደረጃ መረጃ አልተገኘም');
+   const grade=node('div','hd-grade',source.grade||({sahih:'صحيح',hasan:'حسن',other:'درجة أخرى'}[item.grade]||'የደረጃ መረጃ አልተገኘም'));
    const links=node('div','hd-reader-actions');
-   const origin=node('a','hd-open-btn','የምንጭ ገጹን ክፈት');
-   origin.href=item.url||('https://hadithshare.com/card/'+encodeURIComponent(item.slug||item.id||''));
-   origin.target='_blank';origin.rel='noopener noreferrer';
-   links.append(origin);
+   const origin=node('a','hd-open-btn','HadithShare ምንጭ');
+   origin.href=item.url||'https://hadithshare.com/api';
+   origin.target='_blank';origin.rel='noopener noreferrer';links.append(origin);
    if(source.hadeethenc_url){const original=node('a','hd-open-btn','HadeethEnc ማጣቀሻ');original.href=source.hadeethenc_url;original.target='_blank';original.rel='noopener noreferrer';links.append(original);}
+   if(source.url){const sourceLink=node('a','hd-open-btn','የመጀመሪያ የሐዲስ መዝገብ');sourceLink.href=source.url;sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';links.append(sourceLink);}
    card.append(top,body,grade,links);results.append(card);
   });
   const meta=payload.meta||{};
