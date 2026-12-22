@@ -54,3 +54,53 @@ a{ text-underline-offset:3px }
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* Page-specific finish: refined cards, navigation and media surfaces */
+.section{scroll-margin-top:20px}
+.section-title{font-weight:800;letter-spacing:-.25px}
+.subtitle{max-width:720px;margin-inline:auto;line-height:1.9}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:24px 18px 20px;overflow:hidden;border:1px solid var(--zm-scholar-line);border-top:2px solid #d7c18e;box-shadow:0 5px 18px rgba(27,77,62,.055)}
+.card:focus-within{border-color:var(--zm-scholar-gold)}
+.card .symbol{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 13px;border:1px solid #eadfca;border-radius:14px;background:#faf6eb;color:var(--zm-scholar-green);font-size:27px}
+.card h3{font-size:18px;line-height:1.65;margin:0 0 7px}
+.card p{line-height:1.85;margin:0;max-width:34em}
+.card a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:auto;padding:9px 16px;border:1px solid #d9c28c;border-radius:6px;color:var(--zm-scholar-green);background:#fffdf8}
+.card a:hover{background:var(--zm-scholar-green);border-color:var(--zm-scholar-green);color:#fff}
+.about{background:#f4f4ed}
+.social{background:var(--zm-scholar-green)}
+.teacher{border-radius:8px;border-left:3px solid #d3b36d;box-shadow:var(--zm-scholar-shadow)}
+.teacher-summary{min-height:70px}
+.teacher-avatar{border-radius:8px}
+.voice-box{border-radius:8px;border-top:2px solid var(--zm-scholar-gold)}
+.fb-custom-cover,.fb-cover{min-height:205px;border-radius:8px}
+.fb-custom-cover:focus-visible,.fb-cover:focus-visible{outline-offset:4px}
+.book-card{border:1px solid var(--zm-scholar-line);border-radius:8px;background:#fff;box-shadow:var(--zm-scholar-shadow)}
+.book-card h3{color:var(--zm-scholar-green)}
+.library-cover{aspect-ratio:3/4;border-radius:6px;background:linear-gradient(145deg,#1b4d3e,#12392f);border:1px solid #c5a059;color:#f7edcf}
+.category-shortcuts a{border-radius:6px}
+.hd-result{border-radius:8px;border-left:3px solid #d2b36d;box-shadow:var(--zm-scholar-shadow)}
+.hd-reader{border-radius:8px}
+.hd-hero-art{filter:drop-shadow(0 8px 18px rgba(0,0,0,.12))}
+.mosque{border-radius:8px;box-shadow:0 3px 12px rgba(27,77,62,.045)}
+.mapwrap{border-radius:8px}
+.panel{border-radius:8px}
+@media(min-width:900px){
+ .cards{gap:18px}
+ .card{min-height:218px}
+}
+@media(max-width:600px){
+ .section{padding:42px 14px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:17px 11px 14px}
+ .card .symbol{width:46px;height:46px;font-size:23px;margin-bottom:10px}
+ .card h3{font-size:15px}
+ .card p{font-size:12px;line-height:1.75}
+ .card a{width:100%;font-size:12px;padding:8px 6px}
+ .teacher{padding:13px}
+ .teacher-summary{gap:10px}
+ .teacher-avatar{width:50px;height:50px;min-width:50px}
+ .fb-custom-cover,.fb-cover{min-height:180px}
+ .hd-hero-art{height:165px;transform:scale(.9)}
+}
+@media(max-width:350px){.cards{grid-template-columns:1fr}.card{min-height:0}}
