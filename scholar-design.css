@@ -143,3 +143,17 @@ img{max-width:100%}
   max-height:none;
   object-fit:contain;
 }
+
+
+/* Mobile touch-target consistency: keep primary interactive surfaces at 48px or larger */
+.card a{min-height:48px}
+.qari-card{min-height:84px}
+.filter,.chips button{min-height:48px}
+.actions button,.actions a,.lesson-actions button,.lesson-actions a{min-height:48px}
+.app-install-bar a{min-height:48px}
+.zm-splash-skip{min-height:44px}
+@media(max-width:600px){
+  .card a{min-height:48px}
+  .qari-card{min-height:78px}
+  .filter,.chips button{min-height:48px}
+}
