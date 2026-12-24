@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zulfikarmedia.github.io/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://zulfikarmedia.github.io/audio.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zulfikarmedia.github.io/duas.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zulfikarmedia.github.io/ibadah.html</loc></url>
-  <url><loc>https://zulfikarmedia.github.io/knowledge.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zulfikarmedia.github.io/library.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zulfikarmedia.github.io/teachers.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://zulfikarmedia.github.io/videos.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://zulfikarmedia.github.io/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://zulfikarmedia.github.io/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://zulfikarmedia.github.io/</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/quran.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/teachers.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/videos.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/audio.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/duas.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/learning-path.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/library.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/amharic-books.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/hadith-center.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/search.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/mosques.html</loc></url>
   <url><loc>https://zulfikarmedia.github.io/install.html</loc></url>
-  <url><loc>https://zulfikarmedia.github.io/help.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://zulfikarmedia.github.io/tasbih.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://zulfikarmedia.github.io/hadith.html</loc></url>
-  <url><loc>https://zulfikarmedia.github.io/learning-path.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zulfikarmedia.github.io/book-reader.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/reader.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/tasbih.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/help.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/privacy.html</loc></url>
+  <url><loc>https://zulfikarmedia.github.io/terms.html</loc></url>
   <url><loc>https://zulfikarmedia.github.io/ar/</loc></url>
 </urlset>
