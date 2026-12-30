@@ -50,13 +50,29 @@ const catalog={
  ahmad:{title:"مسند الإمام أحمد",id:"fp155502_202501",source:"https://www.waqfeya.net/books/مسند-الإمام-أحمد-بن-حنبل-ط-دار-السلام-22553ff4acf240f7a93e31be07ebce65"},
  riyad:{title:"رياض الصالحين",id:"fp154723_202506",source:"https://waqfeya.net/books/-رياض-الصالحين-ت-الأرناؤوط-ط-1405-e1cb6e6d4ca54750a7952e828f9179a6"}
 };
-const key=new URLSearchParams(location.search).get("book"),book=catalog[key];
-if(!book){document.getElementById("bookTitle").textContent="لم يتم تحديد كتاب";document.getElementById("bookFrame").remove();return;}
+const key=new URLSearchParams(location.search).get("book");
+const book=key ? catalog[key] : null;
+const titleEl=document.getElementById("bookTitle");
+const downloadEl=document.getElementById("downloadLink");
+const sourceEl=document.getElementById("sourceLink");
+const frameEl=document.getElementById("bookFrame");
+if(!book){
+ titleEl.textContent="لم يتم تحديد كتاب صالح";
+ downloadEl.hidden=true;
+ sourceEl.hidden=true;
+ frameEl.hidden=true;
+ const notice=document.querySelector(".notice");
+ if(notice)notice.textContent="لم يتم العثور على الكتاب المطلوب. ارجع إلى المكتبة واختر كتابًا من القائمة.";
+ return;
+}
 document.title=book.title+" | ZULFIKAR MEDIA";
-document.getElementById("bookTitle").textContent=book.title;
-location.replace("reader.html?archive="+encodeURIComponent(book.id));
-document.getElementById("downloadLink").href="https://archive.org/download/"+encodeURIComponent(book.id)+"/";
-document.getElementById("sourceLink").href=book.source;
+titleEl.textContent=book.title;
+downloadEl.href="https://archive.org/download/"+encodeURIComponent(book.id)+"/";
+sourceEl.href=book.source;
+frameEl.hidden=true;
+const readerUrl=new URL("reader.html",location.href);
+readerUrl.searchParams.set("archive",book.id);
+location.replace(readerUrl.href);
 })();
 </script>
 </body></html>
