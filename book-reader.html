@@ -60,7 +60,7 @@ if(!book){
  titleEl.textContent="لم يتم تحديد كتاب صالح";
  downloadEl.hidden=true;
  sourceEl.hidden=true;
- frameEl.hidden=true;
+ if(frameEl)frameEl.hidden=true;
  const notice=document.querySelector(".notice");
  if(notice)notice.textContent="لم يتم العثور على الكتاب المطلوب. ارجع إلى المكتبة واختر كتابًا من القائمة.";
  return;
